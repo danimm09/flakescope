@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Analyze test reliability with FlakeScope
-        uses: danimm09/RunVariance/.github/actions/flakescope-action@v1
+        uses: danimm09/flakescope/.github/actions/flakescope-action@v1
         with:
           mode: native
           runs: 10
@@ -77,7 +77,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install pytest
-      - run: python -m pip install "https://github.com/danimm09/RunVariance/archive/refs/heads/main.zip"
+      - run: python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip"
       - name: Profile test reliability
         run: >-
           python -m runvariance run --runs 10 --minimum-runs 5

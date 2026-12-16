@@ -50,10 +50,10 @@ runvariance = "runvariance.cli:app"
 flakescope = "runvariance.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/danimm09/RunVariance"
-Repository = "https://github.com/danimm09/RunVariance"
-Issues = "https://github.com/danimm09/RunVariance/issues"
-Changelog = "https://github.com/danimm09/RunVariance/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/danimm09/flakescope"
+Repository = "https://github.com/danimm09/flakescope"
+Issues = "https://github.com/danimm09/flakescope/issues"
+Changelog = "https://github.com/danimm09/flakescope/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

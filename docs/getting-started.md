@@ -8,7 +8,7 @@ Windows PowerShell:
 
 ```powershell
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install "https://github.com/danimm09/RunVariance/archive/refs/heads/main.zip" pytest
+.\.venv\Scripts\python.exe -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip" pytest
 ```
 
 macOS/Linux:
@@ -16,7 +16,7 @@ macOS/Linux:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install "https://github.com/danimm09/RunVariance/archive/refs/heads/main.zip" pytest
+python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip" pytest
 ```
 
 ## 2. Detect your project
@@ -69,4 +69,4 @@ RunVariance is a Python command-line application, but the project being analyzed
 
 ## 6. Windows, macOS, and Linux
 
-Use the platform-specific installation commands in the [installation guide](installation.md). The CLI uses Python's cross-platform path and process APIs; CI is configured for Windows, macOS, and Ubuntu. Always check the repository's [latest CI runs](https://github.com/danimm09/RunVariance/actions) for the actual platform/version results before relying on a given combination in production.
+Use the platform-specific installation commands in the [installation guide](installation.md). The CLI uses Python's cross-platform path and process APIs; CI is configured for Windows, macOS, and Ubuntu. Always check the repository's [latest CI runs](https://github.com/danimm09/flakescope/actions) for the actual platform/version results before relying on a given combination in production.

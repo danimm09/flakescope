@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/danimm09/RunVariance/blob/main/schemas/report.schema.json",
+  "$id": "https://github.com/danimm09/flakescope/blob/main/schemas/report.schema.json",
   "title": "RunVariance Analysis Report",
   "description": "Versioned JSON representation of a local RunVariance analysis session.",
   "type": "object",

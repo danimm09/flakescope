@@ -5,7 +5,7 @@
   <p><strong>Test Reliability & Runtime Intelligence</strong></p>
 
   <p>
-    <a href="https://github.com/danimm09/RunVariance/actions/workflows/ci.yml"><img src="https://github.com/danimm09/RunVariance/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="https://github.com/danimm09/flakescope/actions/workflows/ci.yml"><img src="https://github.com/danimm09/flakescope/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache 2.0" /></a>
     <img src="https://img.shields.io/badge/python-3.11%2B-3776AB.svg" alt="Python 3.11+" />
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555555.svg" alt="Windows macOS Linux" />
@@ -104,7 +104,7 @@ python -m pip install runvariance
 Until the first stable PyPI release, install the current alpha directly from GitHub:
 
 ```bash
-python -m pip install "https://github.com/danimm09/RunVariance/archive/refs/heads/main.zip"
+python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip"
 ```
 
 You can also install with [`pipx`](https://pypa.github.io/pipx/) or [`uv tool`](https://docs.astral.sh/uv/concepts/tools/) for an isolated CLI:
@@ -213,7 +213,7 @@ The package itself is platform-independent Python. The commands below create an 
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install "https://github.com/danimm09/RunVariance/archive/refs/heads/main.zip" pytest
+.\.venv\Scripts\python.exe -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip" pytest
 .\.venv\Scripts\python.exe -m runvariance doctor
 .\.venv\Scripts\python.exe -m runvariance run --runs 10 --minimum-runs 5
 ```
@@ -226,7 +226,7 @@ Activation is optional. Calling `.venv\Scripts\python.exe` directly also works a
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install "https://github.com/danimm09/RunVariance/archive/refs/heads/main.zip" pytest
+python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip" pytest
 python -m runvariance doctor
 python -m runvariance run --runs 10 --minimum-runs 5
 ```
@@ -237,7 +237,7 @@ python -m runvariance run --runs 10 --minimum-runs 5
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install "https://github.com/danimm09/RunVariance/archive/refs/heads/main.zip" pytest
+python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip" pytest
 python -m runvariance doctor
 python -m runvariance run --runs 10 --minimum-runs 5
 ```
@@ -247,7 +247,7 @@ On Debian/Ubuntu, the `venv` support package may need to be installed by your sy
 ### Install from a local checkout
 
 ```bash
-git clone https://github.com/danimm09/RunVariance.git
+git clone https://github.com/danimm09/flakescope.git
 cd RunVariance
 python -m venv .venv
 # Activate .venv, or call its Python executable directly.
@@ -562,7 +562,7 @@ The recommended integration is the official FlakeScope action (`.github/actions/
 ```yaml
 - uses: actions/checkout@v7
 - name: Analyze test reliability with FlakeScope
-  uses: danimm09/RunVariance/.github/actions/flakescope-action@v1
+  uses: danimm09/flakescope/.github/actions/flakescope-action@v1
   with:
     mode: native
     runs: 10
@@ -591,7 +591,7 @@ Before the first tagged release, use the action locally from the same repository
 
 For other languages, generate JUnit XML in the test job, then use `mode: import` with the action, or run `python -m runvariance import` manually. See [GitHub Actions integration](docs/github-actions.md).
 
-The repository also includes a CI matrix for Windows, macOS, and Ubuntu, along with supported Python versions. The actual matrix results are visible in the [Actions tab](https://github.com/danimm09/RunVariance/actions) after the project is published and workflows run. The matrix is configured for Windows, macOS, and Ubuntu across CPython 3.11–3.15; this local development session has only executed on Linux, so do not treat the other hosted-runner results as verified until the workflows finish.
+The repository also includes a CI matrix for Windows, macOS, and Ubuntu, along with supported Python versions. The actual matrix results are visible in the [Actions tab](https://github.com/danimm09/flakescope/actions) after the project is published and workflows run. The matrix is configured for Windows, macOS, and Ubuntu across CPython 3.11–3.15; this local development session has only executed on Linux, so do not treat the other hosted-runner results as verified until the workflows finish.
 
 ---
 

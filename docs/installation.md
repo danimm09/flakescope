@@ -9,7 +9,7 @@ RunVariance is a Python CLI and is designed for Windows, macOS, and Linux. It re
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install "https://github.com/danimm09/RunVariance/archive/refs/heads/main.zip" pytest
+.\.venv\Scripts\python.exe -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip" pytest
 .\.venv\Scripts\python.exe -m runvariance doctor
 ```
 
@@ -19,7 +19,7 @@ py -3 -m venv .venv
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install "https://github.com/danimm09/RunVariance/archive/refs/heads/main.zip" pytest
+python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip" pytest
 python -m runvariance doctor
 ```
 
@@ -46,14 +46,14 @@ You can also set `RUNVARIANCE_PYTHON` to an interpreter path. The command-line `
 For projects using a non-Python test runner, install RunVariance without pytest and import compatible JUnit XML:
 
 ```bash
-python -m pip install "https://github.com/danimm09/RunVariance/archive/refs/heads/main.zip"
+python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip"
 python -m runvariance import reports/run-001.xml --no-store
 ```
 
 ## Install from source (contributors)
 
 ```bash
-git clone https://github.com/danimm09/RunVariance.git
+git clone https://github.com/danimm09/flakescope.git
 cd RunVariance
 python -m venv .venv
 # Activate the virtual environment, then:

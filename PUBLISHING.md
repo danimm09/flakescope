@@ -13,11 +13,11 @@ git init
 git branch -M main
 git add .
 git commit -m "Initial release: FlakeScope 0.3.0a9"
-git remote add origin https://github.com/danimm09/RunVariance.git
+git remote add origin https://github.com/danimm09/flakescope.git
 git push -u origin main
 ```
 
-If you already configured a remote, inspect it with `git remote -v` and update it with `git remote set-url origin https://github.com/danimm09/RunVariance.git` rather than adding a second `origin`.
+If you already configured a remote, inspect it with `git remote -v` and update it with `git remote set-url origin https://github.com/danimm09/flakescope.git` rather than adding a second `origin`.
 
 Suggested GitHub repository description:
 
@@ -35,7 +35,7 @@ Suggested topics: `python`, `pytest`, `flaky-tests`, `test-reliability`, `junit-
 6. Run the new analysis test suites: `tests/unit/test_fingerprints.py` and `tests/unit/test_regressions.py`.
 7. Review the Apache-2.0 license, README, changelog, security policy, and release notes.
 8. Enable private vulnerability reporting in **Settings → Security** and ensure the CodeQL workflow is active.
-9. Configure a PyPI project and GitHub Trusted Publishing for `danimm09/RunVariance` and the `pypi` environment.
+9. Configure a PyPI project and GitHub Trusted Publishing for `danimm09/flakescope` and the `pypi` environment.
 10. Verify package-name availability and project metadata directly on PyPI immediately before the first upload.
 
 ## Build locally
