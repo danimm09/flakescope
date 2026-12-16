@@ -1,0 +1,9 @@
+include CITATION.cff
+include .runvariance.toml.example
+include README.md CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md LICENSE PUBLISHING.md
+recursive-include docs *.md
+recursive-include assets *.svg
+recursive-include examples *.py *.xml *.toml *.yml *.md *.html
+recursive-include schemas *.json
+recursive-include src/runvariance/reporting/templates *.j2
+recursive-include tests *.py

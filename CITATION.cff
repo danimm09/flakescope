@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use RunVariance in research or engineering work, please cite this software."
+title: "RunVariance: Local-first Test Reliability and Runtime-Variance Analysis"
+version: 0.3.0a5
+abstract: >-
+  RunVariance analyzes automated test outcomes and runtime variability across repeated executions.
+  It supports native pytest execution and ingestion of compatible JUnit XML reports, with local
+  SQLite history and self-contained HTML and JSON reports.
+repository-code: "https://github.com/danimm09/RunVariance"
+license: Apache-2.0
+authors:
+  - name: "danimm09"

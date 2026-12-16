@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runvariance"
+version = "0.3.0a9"
+description = "Local-first test reliability and runtime-variance analysis across pytest and JUnit XML."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "danimm09" }]
+keywords = ["testing", "pytest", "flaky-tests", "test-reliability", "runtime-variance", "quality-engineering", "developer-tools", "github-actions", "junit-xml"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Testing",
+]
+
+dependencies = [
+  "typer>=0.12,<1.0",
+  "rich>=13.7,<15.0",
+  "pydantic>=2.6,<3.0",
+  "jinja2>=3.1,<4.0",
+]
+
+[project.optional-dependencies]
+pytest = [
+  "pytest>=8.0,<10.0",
+]
+dev = [
+  "pytest>=8.0,<10.0",
+  "pytest-cov>=5.0,<8.0",
+  "ruff>=0.5,<1.0",
+  "mypy>=1.10,<2.0",
+  "build>=1.2,<2.0",
+]
+
+[project.scripts]
+runvariance = "runvariance.cli:app"
+flakescope = "runvariance.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/danimm09/RunVariance"
+Repository = "https://github.com/danimm09/RunVariance"
+Issues = "https://github.com/danimm09/RunVariance/issues"
+Changelog = "https://github.com/danimm09/RunVariance/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+runvariance = ["py.typed", "reporting/templates/*.j2"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["F"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+check_untyped_defs = true
+warn_return_any = true
+mypy_path = "src"
+packages = ["runvariance"]
+warn_unused_ignores = true
+
+[tool.coverage.run]
+branch = true
+source = ["runvariance"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

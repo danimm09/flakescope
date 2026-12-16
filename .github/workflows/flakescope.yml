@@ -1,0 +1,54 @@
+name: FlakeScope Test Reliability
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  reliability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Analyze test reliability with FlakeScope
+        uses: ./.github/actions/flakescope-action
+        with:
+          mode: native
+          runs: 10
+          minimum-runs: 5
+          random-order: true
+          seed: ${{ github.run_id }}
+          source-revision: ${{ github.sha }}
+          fail-on-flaky: false
+          allow-partial: false
+          report-dir: runvariance-reports
+
+      - name: Upload RunVariance reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: runvariance-reports
+          path: runvariance-reports/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # For non-Python projects (JUnit XML from any runner):
+  # reliability-junit:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - name: Generate JUnit XML (your runner here)
+  #       run: ./your-test-command --junit-xml=artifacts/junit/run-results.xml
+  #     - name: Import and analyze with FlakeScope
+  #       uses: ./.github/actions/flakescope-action
+  #       with:
+  #         mode: import
+  #         junit-path: artifacts/junit/run-*.xml
+  #         minimum-runs: 5
+  #         source-revision: ${{ github.sha }}

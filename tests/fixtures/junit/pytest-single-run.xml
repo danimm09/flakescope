@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="pytest" tests="3" failures="1" skipped="1" errors="0" time="1.25" timestamp="2024-01-15T09:00:00" hostname="ci">
+  <testcase classname="test_math" name="test_addition" time="0.10"/>
+  <testcase classname="test_math" name="test_division_by_zero" time="0.05">
+    <failure message="division by zero" type="ZeroDivisionError">Traceback (most recent call last):\n  File "test_math.py", line 5, in test_division_by_zero\n    1 / 0\nZeroDivisionError: division by zero</failure>
+  </testcase>
+  <testcase classname="test_math" name="test_skipped_one" time="0.00">
+    <skipped message="not implemented yet"/>
+  </testcase>
+</testsuite>

@@ -1,0 +1,23 @@
+[project]
+name = "my-project"
+
+[execution]
+runs = 10
+timeout = 120
+continue_on_error = true
+random_order = false
+# seed = 20261215
+
+[analysis]
+minimum_runs = 5
+
+[report]
+formats = ["terminal", "html", "json"]
+output_dir = "runvariance-reports"
+
+[storage]
+enabled = true
+database = ".runvariance/history.db"
+
+[pytest]
+test_paths = []

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danimm09/RunVariance/blob/main/schemas/report.schema.json",
+  "title": "RunVariance Analysis Report",
+  "description": "Versioned JSON representation of a local RunVariance analysis session.",
+  "type": "object",
+  "required": ["schema_version", "session_id", "project_name", "runs_requested", "runs_completed", "status", "execution_source", "summary", "tests"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "session_id": {"type": "string"},
+    "project_name": {"type": "string"},
+    "started_at": {"type": "string"},
+    "completed_at": {"type": ["string", "null"]},
+    "runs_requested": {"type": "integer", "minimum": 1},
+    "runs_completed": {"type": ["integer", "null"], "minimum": 0},
+    "python_version": {"type": "string"},
+    "pytest_version": {"type": ["string", "null"]},
+    "platform": {"type": "string"},
+    "status": {"type": "string", "enum": ["completed", "partial", "error"]},
+    "random_order": {"type": "boolean"},
+    "seed": {"type": ["integer", "null"], "minimum": 0, "maximum": 4294967295},
+    "source_revision": {"type": ["string", "null"]},
+    "execution_source": {"type": "string"},
+    "summary": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "run_errors": {"type": "array", "items": {"type": "object"}},
+    "tests": {"type": "array", "items": {"type": "object"}},
+    "failure_patterns": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="MyProject.Tests" tests="3" failures="1" skipped="0" errors="0" time="1.10" timestamp="2024-01-15T09:00:00">
+  <testcase name="Test_Add" classname="MyProject.Tests.MathTest" time="0.10"/>
+  <testcase name="Test_DivideByZero" classname="MyProject.Tests.MathTest" time="0.05">
+    <failure message="Attempted to divide by zero." type="System.DivideByZeroException">System.DivideByZeroException: Attempted to divide by zero.</failure>
+  </testcase>
+  <testcase name="Test_Multiply" classname="MyProject.Tests.MathTest" time="0.08"/>
+</testsuite>

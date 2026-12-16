@@ -1,0 +1,286 @@
+{
+  "benchmark_version": "1.0.0",
+  "corpus_version": "1.0.0",
+  "generated_at": "2026-12-16T18:51:38+00:00",
+  "run_id": "1d337d8849d6",
+  "environment": {
+    "python_version": "3.15.1 (tags/v3.15.1:c37e74c, Oct 21 2026, 06:24:08) [MSC v.1951 64 bit (AMD64)]",
+    "pytest_version": "9.2.0",
+    "platform": "win32",
+    "runvariance_version": "RunVariance 0.3.0a5"
+  },
+  "aggregate": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "tn": 6,
+    "precision": null,
+    "recall": 0.0,
+    "false_positive_rate": 0.0
+  },
+  "projects": [
+    {
+      "name": "stable",
+      "project_directory": "projects/stable",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "5",
+        "--minimum-runs",
+        "3",
+        "--no-store"
+      ],
+      "env": {},
+      "runs": 5,
+      "minimum_runs": 3,
+      "returncode": 3,
+      "runvariance_wall_seconds": 2.4196,
+      "baseline_pytest_wall_seconds": 0.0009,
+      "execution_overhead": 2678.9729,
+      "peak_rss_kb": null,
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-279b19979593.json",
+      "expected_summary": {
+        "STABLE_PASS": 2,
+        "FLAKY": 0,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "per_test": {
+        "test_stable.py::test_addition": {
+          "expected": "STABLE_PASS",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        },
+        "test_stable.py::test_string_normalization": {
+          "expected": "STABLE_PASS",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        }
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "precision": null,
+      "recall": null,
+      "false_positive_rate": 0.0
+    },
+    {
+      "name": "flaky",
+      "project_directory": "projects/flaky",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "10",
+        "--minimum-runs",
+        "5",
+        "--no-store"
+      ],
+      "env": {},
+      "runs": 10,
+      "minimum_runs": 5,
+      "returncode": 3,
+      "runvariance_wall_seconds": 3.7968,
+      "baseline_pytest_wall_seconds": 0.0021,
+      "execution_overhead": 1801.2462,
+      "peak_rss_kb": null,
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-4dda8a7798ea.json",
+      "expected_summary": {
+        "STABLE_PASS": 0,
+        "FLAKY": 1,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "per_test": {
+        "test_simulated_flaky.py::test_deterministically_alternating": {
+          "expected": "FLAKY",
+          "observed": null,
+          "match": false,
+          "bucket": "fn"
+        }
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 0
+      },
+      "precision": null,
+      "recall": 0.0,
+      "false_positive_rate": null
+    },
+    {
+      "name": "order-dependent",
+      "project_directory": "projects/order-dependent",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "10",
+        "--minimum-runs",
+        "5",
+        "--random-order",
+        "--seed",
+        "42",
+        "--no-store"
+      ],
+      "env": {},
+      "runs": 10,
+      "minimum_runs": 5,
+      "returncode": 3,
+      "runvariance_wall_seconds": 3.6625,
+      "baseline_pytest_wall_seconds": 0.0012,
+      "execution_overhead": 3057.9813,
+      "peak_rss_kb": null,
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-d4dcd5d6de54.json",
+      "expected_summary": {
+        "STABLE_PASS": 0,
+        "FLAKY": 0,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 2,
+        "ERROR": 0
+      },
+      "per_test": {
+        "test_shared_state.py::test_01_prepare_shared_state": {
+          "expected": "INCONCLUSIVE",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        },
+        "test_shared_state.py::test_02_consume_shared_state": {
+          "expected": "INCONCLUSIVE",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        }
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "precision": null,
+      "recall": null,
+      "false_positive_rate": 0.0
+    },
+    {
+      "name": "timing-sensitive",
+      "project_directory": "projects/timing-sensitive",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "8",
+        "--minimum-runs",
+        "4",
+        "--no-store"
+      ],
+      "env": {},
+      "runs": 8,
+      "minimum_runs": 4,
+      "returncode": 3,
+      "runvariance_wall_seconds": 3.1319,
+      "baseline_pytest_wall_seconds": 0.0015,
+      "execution_overhead": 2028.586,
+      "peak_rss_kb": null,
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-cbb6aca1be16.json",
+      "expected_summary": {
+        "STABLE_PASS": 2,
+        "FLAKY": 0,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "per_test": {
+        "test_timing.py::test_fast_path": {
+          "expected": "STABLE_PASS",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        },
+        "test_timing.py::test_slow_path": {
+          "expected": "STABLE_PASS",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        }
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "precision": null,
+      "recall": null,
+      "false_positive_rate": 0.0
+    },
+    {
+      "name": "external-service",
+      "project_directory": "projects/external-service",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "10",
+        "--minimum-runs",
+        "5",
+        "--no-store"
+      ],
+      "env": {
+        "RUNVARIANCE_EXTERNAL_SERVICE": "0"
+      },
+      "runs": 10,
+      "minimum_runs": 5,
+      "returncode": 3,
+      "runvariance_wall_seconds": 3.7378,
+      "baseline_pytest_wall_seconds": 0.0014,
+      "execution_overhead": 2621.0004,
+      "peak_rss_kb": null,
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-d5f90970fd23.json",
+      "expected_summary": {
+        "STABLE_PASS": 0,
+        "FLAKY": 1,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "per_test": {
+        "test_external_service.py::test_depends_on_service": {
+          "expected": "FLAKY",
+          "observed": null,
+          "match": false,
+          "bucket": "fn"
+        }
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 0
+      },
+      "precision": null,
+      "recall": 0.0,
+      "false_positive_rate": null
+    }
+  ]
+}

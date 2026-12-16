@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="com.example.AccountServiceTest" tests="3" failures="1" skipped="0" errors="0" time="1.50" timestamp="2024-01-15T09:00:00" hostname="ci">
+  <properties>
+    <property name="maven.version" value="3.9.0"/>
+  </properties>
+  <testcase classname="com.example.AccountServiceTest" name="testDeposit" time="0.40"/>
+  <testcase classname="com.example.AccountServiceTest" name="testWithdrawOverDraft" time="0.30">
+    <failure message="expected [200] but was [100]" type="AssertionError">java.lang.AssertionError: expected [200] but was [100]</failure>
+  </testcase>
+  <testcase classname="com.example.AccountServiceTest" name="testGetBalance" time="0.20"/>
+  <system-out></system-out>
+  <system-err></system-err>
+</testsuite>
