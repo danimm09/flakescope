@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Compute uint32-safe seed from run id
+        run: echo "SEED=$(( ${{ github.run_id }} % 4294967296 ))" >> $GITHUB_ENV
+
       - name: Analyze test reliability with FlakeScope
         uses: ./.github/actions/flakescope-action
         with:
@@ -23,7 +26,7 @@ jobs:
           runs: 10
           minimum-runs: 5
           random-order: true
-          seed: ${{ github.run_id }}
+          seed: ${{ env.SEED }}
           source-revision: ${{ github.sha }}
           fail-on-flaky: false
           allow-partial: false
