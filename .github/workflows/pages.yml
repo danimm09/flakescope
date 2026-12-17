@@ -24,7 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Setup Pages
-        uses: actions/configure-pages@v7
+        uses: actions/configure-pages@v4
       - name: Copy demo report
         run: |
           mkdir -p ${{ github.workspace }}/_site

@@ -179,9 +179,6 @@ def _evaluate_project(
     tp = fp = fn = tn = 0
     per_test: dict[str, dict[str, str]] = {}
 
-    flaky_expected = {n for n, s in expected.items() if s == "FLAKY"}
-    not_flaky_expected = {n for n, s in expected.items() if s != "FLAKY"}
-
     for nodeid in sorted(set(expected) | set(observed)):
         exp = expected.get(nodeid)
         obs = observed.get(nodeid)

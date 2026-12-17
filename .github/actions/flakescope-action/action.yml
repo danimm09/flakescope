@@ -84,7 +84,6 @@ runs:
         python -m runvariance run
         --runs ${{ inputs.runs }}
         --minimum-runs ${{ inputs.minimum-runs }}
-        --report-dir ${{ inputs.report-dir }}
         --github-summary
         --source-revision "$RUNVARIANCE_SOURCE_REVISION"
         ${{ inputs.fail-on-flaky == 'true' && '--fail-on-flaky' || '' }}

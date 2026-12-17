@@ -31,17 +31,17 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install ".[dev]"
       - name: Run unit tests (start coverage)
-        run: python -m pytest -p pytest_cov.plugin --cov=runvariance --cov-report= -q tests/unit
+        run: python -m pytest --cov=runvariance --cov-report= -q tests/unit
       - name: Run end-to-end tests (append coverage)
-        run: python -m pytest -p pytest_cov.plugin --cov=runvariance --cov-append --cov-report= -q tests/e2e
+        run: python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/e2e
       - name: Run execution integration tests (append coverage)
-        run: python -m pytest -p pytest_cov.plugin --cov=runvariance --cov-append --cov-report= -q tests/integration/test_execution.py
+        run: python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_execution.py
       - name: Run JUnit ingestion integration tests (append coverage)
-        run: python -m pytest -p pytest_cov.plugin --cov=runvariance --cov-append --cov-report= -q tests/integration/test_junit_ingest.py
+        run: python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_junit_ingest.py
       - name: Run report integration tests (append coverage)
-        run: python -m pytest -p pytest_cov.plugin --cov=runvariance --cov-append --cov-report= -q tests/integration/test_reports.py
+        run: python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_reports.py
       - name: Run storage integration tests (append coverage)
-        run: python -m pytest -p pytest_cov.plugin --cov=runvariance --cov-append --cov-report= -q tests/integration/test_storage.py
+        run: python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_storage.py
       - name: Enforce combined coverage threshold
         run: python -m coverage report --fail-under=80
       - name: Compile source and tests
