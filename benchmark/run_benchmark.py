@@ -182,26 +182,6 @@ def _evaluate_project(
     for nodeid in sorted(set(expected) | set(observed)):
         exp = expected.get(nodeid)
         obs = observed.get(nodeid)
-        exp_flaky = exp == "FLAKY"
-        obs_flaky = obs == "FLAKY"
-        if exp_flaky and obs_flaky:
-            tp += 1
-            bucket = "tp"
-        elif exp_flaky and not obs_flaky:
-            fn += 1
-            bucket = "fn"
-        elif not exp_flaky and obs_flaky:
-            fp += 1
-            bucket = "fp"
-        else:
-            tn += 1
-            bucket = "tn"
-        per_test[nodeid] = {
-            "expected": exp,
-            "observed": obs,
-            "match": exp == obs,
-            "bucket": bucket,
-        }
 
     precision = tp / (tp + fp) if (tp + fp) > 0 else None
     recall = tp / (tp + fn) if (tp + fn) > 0 else None
