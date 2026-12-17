@@ -159,13 +159,13 @@ Configure your runner to emit JUnit XML for each complete suite run, then import
 python -m runvariance import "artifacts/junit/run-*.xml" --minimum-runs 5
 ```
 
-Or let RunVariance repeat the external runner and collect one JUnit report set per run. For example, once Jest is configured with `jest-junit`:
+Or let FlakeScope repeat the external runner and collect one JUnit report set per run. For example, once Jest is configured with `jest-junit`:
 
 ```bash
 python -m runvariance repeat --runs 10 --minimum-runs 5 -- npx jest --ci --reporters=default --reporters=jest-junit
 ```
 
-RunVariance automatically sets `JEST_JUNIT_OUTPUT_DIR` and `JEST_JUNIT_OUTPUT_NAME` for each repetition. It also exposes `RUNVARIANCE_REPORT_DIR`, `RUNVARIANCE_JUNIT_FILE`, and `RUNVARIANCE_RUN_INDEX` for other runners.
+FlakeScope automatically sets `JEST_JUNIT_OUTPUT_DIR` and `JEST_JUNIT_OUTPUT_NAME` for each repetition. It also exposes `RUNVARIANCE_REPORT_DIR`, `RUNVARIANCE_JUNIT_FILE`, and `RUNVARIANCE_RUN_INDEX` for other runners.
 
 Each imported XML file is treated as one suite report. If a single run produces multiple XML files (for example one per test class or shard), the `repeat` command groups all reports created in that run automatically. For existing reports, put all files from each suite run in a dedicated directory and add `--group-by-parent`:
 
@@ -198,7 +198,7 @@ Open the generated `report-<session-id>.html` file in any modern browser. No web
 | You have a monorepo | Run analysis per package, or collect each runner's reports and import them together |
 | You only want to inspect a report without saving local history | Add `--no-store` |
 | You need a CI quality gate | First collect a baseline; later opt into `--fail-on-flaky` |
-| You need a separate Python environment | Let RunVariance auto-detect `.venv`/`venv`, or pass `--python PATH` |
+| You need a separate Python environment | Let FlakeScope auto-detect `.venv`/`venv`, or pass `--python PATH` |
 
 FlakeScope does not replace your existing test framework. Its `repeat` command launches your runner as a child process (without a shell), creates one report folder per repetition, and imports compatible JUnit XML automatically. Alternatively, `import` analyzes reports produced elsewhere. This avoids maintaining a different native adapter for every language.
 
@@ -279,7 +279,7 @@ Full details: [CLI reference](docs/cli-reference.md).
 
 ## Language and runner examples
 
-These examples show how to generate input reports. They do not make RunVariance responsible for installing, configuring, or executing the external runner. Use one output directory per **complete repeated suite run**.
+These examples show how to generate input reports. They do not make FlakeScope responsible for installing, configuring, or executing the external runner. Use one output directory per **complete repeated suite run**.
 
 ### Universal external-command mode
 
@@ -293,7 +293,7 @@ These examples show how to generate input reports. They do not make RunVariance 
 | `JEST_JUNIT_OUTPUT_DIR` | Convenience output directory for `jest-junit`. |
 | `JEST_JUNIT_OUTPUT_NAME` | `results.xml`, used with `jest-junit`. |
 
-Command arguments may contain `{run}`, `{run_dir}`, and `{junit_file}` placeholders. Exit codes `0` and `1` are accepted by default when reports exist; use `--accept-exit-code CODE` for additional runner-specific test-failure codes. On Windows, many JavaScript package managers expose `npx`/`pnpm` as `.cmd` launchers. Because RunVariance deliberately does not invoke a shell, call those through `cmd /c` in PowerShell:
+Command arguments may contain `{run}`, `{run_dir}`, and `{junit_file}` placeholders. Exit codes `0` and `1` are accepted by default when reports exist; use `--accept-exit-code CODE` for additional runner-specific test-failure codes. On Windows, many JavaScript package managers expose `npx`/`pnpm` as `.cmd` launchers. Because FlakeScope deliberately does not invoke a shell, call those through `cmd /c` in PowerShell:
 
 ```powershell
 python -m runvariance repeat --runs 10 --minimum-runs 5 -- cmd /c npx jest --ci --reporters=default --reporters=jest-junit
@@ -492,7 +492,7 @@ A test that fails every time is not classified as flaky. A test that passes ten 
 
 ### Runtime analysis
 
-RunVariance calculates descriptive statistics from observed durations, including mean, median, p95, standard deviation, median absolute deviation (MAD), and coefficient of variation (CV). pytest execution also records setup, call, and teardown phases. JUnit reports usually provide only total testcase duration, so phase-level breakdown is not inferred for imported reports.
+FlakeScope calculates descriptive statistics from observed durations, including mean, median, p95, standard deviation, median absolute deviation (MAD), and coefficient of variation (CV). pytest execution also records setup, call, and teardown phases. JUnit reports usually provide only total testcase duration, so phase-level breakdown is not inferred for imported reports.
 
 ### Randomized test order
 
