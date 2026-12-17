@@ -180,8 +180,7 @@ def _evaluate_project(
     per_test: dict[str, dict[str, str]] = {}
 
     for nodeid in sorted(set(expected) | set(observed)):
-        exp = expected.get(nodeid)
-        obs = observed.get(nodeid)
+        pass  # o simplemente deja el bucle vacío / remuévelo si no se usa
 
     precision = tp / (tp + fp) if (tp + fp) > 0 else None
     recall = tp / (tp + fn) if (tp + fn) > 0 else None

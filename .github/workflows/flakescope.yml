@@ -32,15 +32,6 @@ jobs:
           allow-partial: false
           report-dir: runvariance-reports
 
-      - name: Upload RunVariance reports
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: runvariance-reports
-          path: runvariance-reports/
-          if-no-files-found: ignore
-          retention-days: 7
-
   # For non-Python projects (JUnit XML from any runner):
   # reliability-junit:
   #   runs-on: ubuntu-latest
