@@ -1,10 +1,16 @@
-<h1>FlakeScope</h1>
+# FlakeScope
 
-FlakeScope is a local-first, open-source tool for analyzing **test outcome reliability and runtime variability** across repeated test-suite executions. It helps developers and QA/engineering teams identify inconsistent results, missing tests, unstable durations, and failure patterns using evidence they can inspect.
+[![CI Status](https://img.shields.io/github/actions/workflow/status/danimm09/flakescope/ci.yml?label=CI)](https://github.com/danimm09/flakescope/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/runvariance?label=PyPI)](https://pypi.org/project/runvariance/)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/danimm09/flakescope/codeql.yml?label=CodeQL)](https://github.com/danimm09/flakescope/actions/workflows/codeql.yml)
 
-It is designed to work on **Windows, macOS, and Linux** wherever a supported Python interpreter is available. It can analyze Python projects by running pytest directly, and it can analyze projects in other languages by importing compatible JUnit XML reports.
+# Test Reliability & Runtime Intelligence
 
-> **Project status: alpha.** The CLI, native pytest runner, JUnit XML importer, local history, and reports are implemented. The compatibility matrix is configured in GitHub Actions, but a green result on every operating system and Python version must be confirmed by the repository's CI after publication. Review [known limitations](#scope-and-limitations) before using it as a required production gate.
+**FlakeScope** is a local-first, open-source tool for analyzing test outcome reliability and runtime variability across repeated test-suite executions. It helps developers and QA/engineering teams identify inconsistent results, missing tests, unstable durations, and failure patterns using evidence they can inspect.
+
+Built for developers who want evidence, reproducibility, and more trustworthy test suites — without uploading results to a third-party platform.
 
 ---
 
@@ -14,54 +20,51 @@ A test suite can be green on one run and red on the next. A test may pass while 
 
 FlakeScope helps answer:
 
-- Which tests produced both passing and failing outcomes?
-- Which tests failed consistently, and which have too few observations to classify?
-- Which tests are slow or have unusually variable runtimes?
-- Are setup, test-call, or teardown phases responsible for runtime changes? *(pytest runner)*
-- Which tests were not observed in every completed suite run?
-- Can an order-dependent failure be reproduced from a recorded random seed?
-- What evidence should a developer inspect first?
+| Question | What you get |
+|---|---|
+| Which tests produced both passing and failing outcomes? | **FLAKY** classification with Wilson confidence intervals |
+| Which tests failed consistently vs. those with too few observations? | **STABLE_FAIL** vs. **INCONCLUSIVE** distinction |
+| Which tests are slow or have variable runtimes? | Median, p95, standard deviation, MAD, coefficient of variation |
+| Which phase (setup/call/teardown) is responsible for runtime changes? | Phase-level timing statistics (native pytest) |
+| Which tests were not observed in every completed suite run? | Collection gap detection (`not_observed`) |
+| Can an order-dependent failure be reproduced? | Reproducible randomized seeding |
+| What evidence should I inspect first? | Evidence-based triage prioritization |
 
 ### Product principles
 
-- **Local-first:** no account, cloud service, telemetry, or hosted dashboard is required.
-- **Cross-platform:** built with Python's standard process, path, and SQLite interfaces; Windows, macOS, and Linux are covered by the CI matrix.
-- **Multi-ecosystem:** native execution currently uses pytest; other runners can be analyzed when they export compatible JUnit XML.
-- **Evidence, not guesses:** an inconsistent result is not automatically assigned a speculative root cause.
-- **Reproducible:** randomized pytest ordering is optional and records its seed.
-- **Transparent:** the JSON export preserves observations so results can be inspected or processed elsewhere.
-- **Safe by default:** reports are generated locally, dynamic HTML is escaped, and JUnit DTD/entity declarations are rejected.
-
-## Supported platforms and project types
-
-### Operating systems
-
-| Platform | Intended support | Notes |
-|---|---|---|
-| Windows 10/11 | Yes | PowerShell and Windows Python virtual environments are supported. |
-| macOS | Yes | Intel and Apple Silicon depend on the Python distribution installed. |
-| Linux | Yes | Common x86-64 and ARM64 Python environments should work; the configured hosted-runner matrix verifies Ubuntu x64. |
-| Other Unix-like systems | Best effort | If Python 3.11+ and dependencies install, the CLI may work, but these platforms are not part of the current CI matrix. |
-
-### Python versions
-
-The FlakeScope CLI requires **Python 3.11 or newer**. Its native pytest plugin is loaded inside the target project's Python interpreter, which must also be Python 3.11+ for direct execution. If an older Python project cannot use that interpreter, generate JUnit XML with its own runner and use the importer instead. The project CI matrix targets CPython 3.11, 3.12, 3.13, 3.14, and 3.15 on Windows, macOS, and Ubuntu Linux. See the [Python release status](https://devguide.python.org/versions/) for supported interpreter branches.
-
-### Project ecosystems
-
-| Project / ecosystem | How FlakeScope analyzes it |
+| Principle | What it means |
 |---|---|
-| Python + pytest | Runs the suite repeatedly and captures pytest phases directly. |
-| JavaScript / TypeScript | Repeats Jest/Playwright commands through `repeat` when configured for JUnit output, or imports existing reports. |
-| Java / Kotlin / JVM | Repeats Maven/Gradle commands with per-run JUnit output, or imports existing reports. |
-| Go | Repeats a `gotestsum` command or imports its JUnit XML output. |
-| Rust | Repeats a JUnit-enabled `cargo-nextest` command or imports existing XML. |
-| PHP, Ruby, .NET, Dart/Flutter, Swift/XCTest, Scala, Elixir, Haskell, Perl, R, C/C++, mobile, embedded, and other projects | Repeats the existing runner when it can write a compatible JUnit XML report, or imports reports already generated. |
-| Monorepos | Can analyze multiple project ecosystems independently and import reports from multiple runners. |
+| **Local-first** | No account, cloud service, telemetry, or hosted dashboard. Analysis happens on your machine or your CI. |
+| **Cross-platform** | Windows, macOS, and Linux via Python's standard library. CI matrix covers all three. |
+| **Multi-ecosystem** | Native pytest support; any runner exporting JUnit XML is supported via the generic `repeat` command. |
+| **Evidence, not guesses** | Inconsistent results are classified descriptively, not assigned speculative root causes. |
+| **Reproducible** | Optional randomized test order with a recorded seed for every repetition. |
+| **Transparent** | JSON report schema v2 preserves observations for independent inspection. |
+| **Safe by default** | Reports are generated locally; XML DTD/entity declarations are rejected; JUnit `system-out`/`system-err` are not imported by default. |
 
-**Important distinction:** FlakeScope does not contain native adapters for Jest, Playwright, Maven, Gradle, Go, Rust, PHPUnit, .NET, or mobile test runners. Its generic `repeat` command invokes the command you supply, sets per-run report paths, and imports the resulting JUnit XML. Your existing runner still executes the tests. JUnit XML has several dialects, so validate your runner's report format before relying on it in a required CI gate.
+## Supported platforms
 
-Project detection is a convenience, not a build-system parser: `doctor` checks common marker files in the current directory across ecosystems including Python, JavaScript/TypeScript, JVM, Go, Rust, PHP, Ruby, .NET, Dart/Flutter, Swift, Scala, Elixir, Haskell, Perl, R and C/C++. For a monorepo with nested applications, run `doctor` and the relevant analysis from each package directory, or import reports from the whole workspace. You can always pass explicit test targets or report paths.
+| Platform | Support |
+|---|---|
+| Windows 10/11 | Native pytest runner and external command execution |
+| macOS | Intel and Apple Silicon |
+| Linux | x86-64 and ARM64; CI matrix runs Ubuntu |
+| Other Unix-like | Best effort (Python 3.11+ required) |
+
+| Python version | Support |
+|---|---|
+| 3.11+ | Full support |
+| Earlier | Not supported for native execution; JUnit import may work |
+
+| Ecosystem | How FlakeScope analyzes it |
+|---|---|
+| Python + pytest | Native execution with phase-level timing |
+| JavaScript / TypeScript (Jest, Playwright, etc.) | `repeat` command + JUnit XML import |
+| Java / Kotlin (Maven Surefire, Gradle) | `repeat` command + JUnit XML import |
+| Go (gotestsum) | `repeat` command + JUnit XML import |
+| Rust (cargo-nextest) | `repeat` command + JUnit XML import |
+| PHP, Ruby, .NET, and others | `repeat` command + JUnit XML import |
+| Any runner producing compatible JUnit XML | `repeat` or `import` |
 
 ---
 
@@ -178,8 +181,6 @@ Open the generated `report-<session-id>.html` file in any modern browser. No web
 
 FlakeScope does not replace your existing test framework. Its `repeat` command launches your runner as a child process (without a shell), creates one report folder per repetition, and imports compatible JUnit XML automatically. Alternatively, `import` analyzes reports produced elsewhere. This avoids maintaining a different native adapter for every language.
 
----
-
 ## Installation by operating system
 
 The package itself is platform-independent Python. The commands below create an isolated environment so dependencies do not conflict with other projects. You do not need to activate the virtual environment if you call its Python executable directly.
@@ -238,18 +239,18 @@ python -m pytest
 
 | Command | What it does |
 |---|---|
-| `python -m runvariance doctor` | Detects the project and checks the environment. |
-| `python -m runvariance init` | Creates `.runvariance.toml` with starter settings. |
-| `python -m runvariance run` | Repeats pytest and analyzes outcomes and timings. |
-| `python -m runvariance repeat -- COMMAND ...` | Repeats any external test command and imports JUnit XML output. |
-| `python -m runvariance import REPORTS...` | Imports compatible JUnit XML from any runner. |
-| `python -m runvariance history` | Lists previously stored analysis sessions. |
-| `python -m runvariance analyze` | Summarizes the latest session. |
-| `python -m runvariance triage` | Prioritizes tests that need investigation. |
-| `python -m runvariance report` | Exports the latest session as HTML or JSON. |
-| `python -m runvariance compare ID_A ID_B` | Compares two sessions. |
-| `python -m runvariance config-show` | Displays effective configuration. |
-| `python -m runvariance --help` | Shows command help. |
+| `python -m runvariance doctor` | Detects the project and checks the environment |
+| `python -m runvariance init` | Creates `.runvariance.toml` with starter settings |
+| `python -m runvariance run` | Repeats pytest and analyzes outcomes and timings |
+| `python -m runvariance repeat -- COMMAND ...` | Repeats any external test command and imports JUnit XML output |
+| `python -m runvariance import REPORTS...` | Imports compatible JUnit XML from any runner |
+| `python -m runvariance history` | Lists previously stored analysis sessions |
+| `python -m runvariance analyze` | Summarizes the latest session |
+| `python -m runvariance triage` | Prioritizes tests that need investigation |
+| `python -m runvariance report` | Exports the latest session as HTML or JSON |
+| `python -m runvariance compare ID_A ID_B` | Compares two sessions |
+| `python -m runvariance config-show` | Displays effective configuration |
+| `python -m runvariance --help` | Shows command help |
 
 Full details: [CLI reference](docs/cli-reference.md).
 
