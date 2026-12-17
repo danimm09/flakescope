@@ -1,28 +1,4 @@
-<div align="center">
-  <img src="assets/runvariance-banner.svg" alt="FlakeScope — Test Reliability and Runtime Variance" width="100%" />
-
-  <h1>FlakeScope</h1>
-  <p><strong>Test Reliability & Runtime Intelligence</strong></p>
-
-  <p>
-    <a href="https://github.com/danimm09/flakescope/actions/workflows/ci.yml"><img src="https://github.com/danimm09/flakescope/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache 2.0" /></a>
-    <img src="https://img.shields.io/badge/python-3.11%2B-3776AB.svg" alt="Python 3.11+" />
-    <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555555.svg" alt="Windows macOS Linux" />
-    <img src="https://img.shields.io/badge/status-alpha-orange.svg" alt="Alpha" />
-  </p>
-  <p>
-    <a href="#demo"><strong>Live Demo</strong></a> ·
-    <a href="docs/getting-started.md">Getting started</a> ·
-    <a href="docs/cli-reference.md">CLI reference</a> ·
-    <a href="docs/architecture.md">Architecture</a> ·
-    <a href="docs/engineering.md">Engineering</a> ·
-    <a href="docs/roadmap.md">Roadmap</a> ·
-    <a href="docs/junit-ingestion.md">JUnit integrations</a> ·
-    <a href="CONTRIBUTING.md">Contributing</a> ·
-    <a href="CODE_OF_CONDUCT.md">Code of conduct</a>
-  </p>
-</div>
+<h1>FlakeScope</h1>
 
 FlakeScope is a local-first, open-source tool for analyzing **test outcome reliability and runtime variability** across repeated test-suite executions. It helps developers and QA/engineering teams identify inconsistent results, missing tests, unstable durations, and failure patterns using evidence they can inspect.
 
