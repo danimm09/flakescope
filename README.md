@@ -5,8 +5,11 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/danimm09/flakescope/codeql.yml?label=CodeQL)](https://github.com/danimm09/flakescope/actions/workflows/codeql.yml)
+[![Public demo](https://img.shields.io/badge/demo-GitHub%20Pages-teal?logo=github)](https://danimm09.github.io/flakescope/)
 
 # Test Reliability & Runtime Intelligence
+
+> **Brand, package name & install command.** The product is **FlakeScope**. The distributable Python package on PyPI is named **`runvariance`**, and the CLI command is `runvariance` (a `flakescope` alias is also installed). To get started: `pip install runvariance`, then `python -m runvariance doctor`. This keeps the package importable as `runvariance` while the product and docs use the FlakeScope name.
 
 **FlakeScope** is a local-first, open-source tool for analyzing test outcome reliability and runtime variability across repeated test-suite executions. It helps developers and QA/engineering teams identify inconsistent results, missing tests, unstable durations, and failure patterns using evidence they can inspect.
 
@@ -98,10 +101,11 @@ uv tool install runvariance
 
 See FlakeScope in action without installing anything:
 
-- **Interactive demo report:** [examples/demo-report.html](examples/demo-report.html) — a self-contained HTML report with synthetic data clearly labeled as a demo. It includes search, filters, sorting, execution history, statistics, recommendations, and theme switching.
+- **Live public demo:** [FlakeScope demo on GitHub Pages](https://danimm09.github.io/flakescope/) — an interactive dashboard built from clearly identified **synthetic** data (not real test executions). Includes overview metrics, test explorer, execution history, runtime analytics, failure investigation, and session comparison.
+- **Self-contained demo report:** [examples/demo-report.html](examples/demo-report.html) — the same synthetic demo data as a single offline HTML file with search, filters, sorting, execution history, statistics, recommendations, and theme switching.
 - **20–30 second walkthrough:** a suite with a flaky test, the FlakeScope analysis, and the final HTML report. (Demo video/GIF coming soon.)
 
-The demo data is synthetic and identified as such; it is not benchmark evidence. See the [public benchmark corpus](benchmark/README.md) for reproducibility claims.
+All demo data is synthetic and identified as such; it is not benchmark evidence. See the [public benchmark corpus](benchmark/README.md) for reproducibility claims.
 
 If you prefer the `runvariance run` command to use the same interpreter as the CLI, install it inside the project's virtual environment. If FlakeScope is installed separately, it will look for pytest in the project's `.venv`, `venv`, or `env` folders; you can also pass `--python` explicitly.
 

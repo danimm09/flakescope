@@ -94,7 +94,7 @@ def doctor() -> None:
     """Check the environment and show how this project can be analyzed."""
     root = _root()
     load_config(root)  # Validate configuration before running environment checks.
-    console.print("[bold cyan]RunVariance environment check[/bold cyan]")
+    console.print("[bold cyan]FlakeScope environment check[/bold cyan]")
     checks = [
         ("Project directory", root.is_dir(), str(root)),
         ("Python version", sys.version_info >= (3, 11), platform.python_version()),
@@ -206,7 +206,7 @@ def run(
         effective_random_order = config.execution.random_order if random_order is None else random_order
         effective_seed = seed if seed is not None else (config.execution.seed if effective_random_order else None)
         project_name = config.project.name or root.name
-        console.print(f"[bold cyan]RunVariance[/bold cyan] [dim]v{__version__}[/dim] — analyzing [bold]{escape(project_name)}[/bold]")
+        console.print(f"[bold cyan]FlakeScope[/bold cyan] [dim]v{__version__}[/dim] — analyzing [bold]{escape(project_name)}[/bold]")
         def progress(index: int, total: int, state: str) -> None:
             color = "yellow" if state == "timeout" else "green"
             console.print(f"  [{color}]Run {index}/{total}: {state}[/{color}]")
@@ -264,7 +264,7 @@ def repeat(
         effective_minimum = minimum_runs or config.analysis.minimum_runs
         project_name = config.project.name or root.name
         console.print(
-            f"[bold cyan]RunVariance[/bold cyan] [dim]v{__version__}[/dim] — "
+            f"[bold cyan]FlakeScope[/bold cyan] [dim]v{__version__}[/dim] — "
             f"repeating external command for [bold]{escape(project_name)}[/bold]"
         )
         console.print(f"  [dim]Command:[/dim] {escape(' '.join(command))}")
@@ -308,7 +308,7 @@ def ingest_junit(
         if not paths:
             raise typer.BadParameter("No JUnit XML files matched the supplied paths.")
         name = project_name or config.project.name or root.name
-        console.print(f"[bold cyan]RunVariance[/bold cyan] [dim]v{__version__}[/dim] — importing [bold]{escape(name)}[/bold]")
+        console.print(f"[bold cyan]FlakeScope[/bold cyan] [dim]v{__version__}[/dim] — importing [bold]{escape(name)}[/bold]")
         console.print(f"  [dim]JUnit reports:[/dim] {len(paths)}    [dim]Minimum observations:[/dim] {minimum_runs}")
         if group_by_parent:
             console.print("  [dim]Grouping:[/dim] one full run per parent directory")
@@ -497,7 +497,7 @@ def config_show() -> None:
 @app.command()
 def version() -> None:
     """Show RunVariance version."""
-    console.print(f"RunVariance {__version__}")
+    console.print(f"FlakeScope {__version__}")
 
 
 def _session_from_storage_for_fingerprints(root: Path, config: RunVarianceConfig, session_id: str | None):
