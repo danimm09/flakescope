@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danimm09/flakescope/blob/main/schemas/report.schema.json",
+  "title": "FlakeScope Analysis Report",
+  "description": "Versioned JSON representation of a local FlakeScope analysis session.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "project_name",
+    "runs_requested",
+    "runs_completed",
+    "status",
+    "execution_source",
+    "summary",
+    "tests"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "project_name": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runs_requested": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "runs_completed": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "python_version": {
+      "type": "string"
+    },
+    "pytest_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "platform": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "partial",
+        "error"
+      ]
+    },
+    "random_order": {
+      "type": "boolean"
+    },
+    "seed": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "source_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "execution_source": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "run_errors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nodeid": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "FLAKY",
+              "STABLE_PASS",
+              "STABLE_FAIL",
+              "INCONCLUSIVE",
+              "ERROR"
+            ]
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "median_duration": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "average_duration": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "duration_p95": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "duration_cv": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "retry_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "attempt_results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "retry_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "retry_failures": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "failure_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

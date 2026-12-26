@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use FlakeScope in research or engineering work, please cite this software."
+title: "FlakeScope: Test Reliability and Runtime Intelligence"
+version: 0.3.0a10
+abstract: >-
+  FlakeScope analyzes automated test outcomes and runtime variability across repeated executions.
+  It supports native pytest execution and ingestion of compatible JUnit XML reports, with local
+  SQLite history and self-contained HTML and JSON reports.
+repository-code: "https://github.com/danimm09/flakescope"
+license: Apache-2.0
+authors:
+  - name: "danimm09"

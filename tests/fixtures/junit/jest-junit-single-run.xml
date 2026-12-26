@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites tests="3" failures="1" time="2.10">
+  <testsuite name="UserService.test" tests="3" failures="1" skipped="0" errors="0" time="2.10" timestamp="2024-01-15T09:00:00">
+    <testcase classname="UserService.test" name="creates a user" time="1.00"/>
+    <testcase classname="UserService.test" name="validates email" time="0.90">
+      <failure message="expect(received).toEqual(expected)" type="AssertionError">Expected: "a@b.com"\nReceived: "b@c.com"</failure>
+    </testcase>
+    <testcase classname="UserService.test" name="hashes password" time="0.20"/>
+  </testsuite>
+</testsuites>

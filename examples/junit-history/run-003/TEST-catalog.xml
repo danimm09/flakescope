@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="catalog" tests="2" failures="0" errors="0" skipped="0" time="0.200">
+  <testcase classname="tests.catalog" name="test_list_products" time="0.140" />
+  <testcase classname="tests.catalog" name="test_product_detail" time="0.060" />
+</testsuite>

@@ -1,0 +1,172 @@
+{
+  "corpus_version": "1.1.0",
+  "created_at": "2026-12-26T00:00:00Z",
+  "description": "FlakeScope synthetic benchmark corpus with deterministic ground-truth labels.",
+  "projects": {
+    "stable": {
+      "directory": "projects/stable",
+      "behaviour": "All tests pass on every execution.",
+      "expected_summary": {
+        "STABLE_PASS": 2,
+        "FLAKY": 0,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "3",
+        "--minimum-runs",
+        "2",
+        "--no-store"
+      ],
+      "runs": 3,
+      "minimum_runs": 2,
+      "tests": {
+        "test_stable.py::test_addition": "STABLE_PASS",
+        "test_stable.py::test_string_normalization": "STABLE_PASS"
+      },
+      "baseline_runs": 3,
+      "runner_entrypoint": "runvariance.execution.runner.ExecutionRunner.run"
+    },
+    "flaky": {
+      "directory": "projects/flaky",
+      "behaviour": "One test alternates pass/fail based on RUNVARIANCE_RUN_INDEX (deterministic).",
+      "expected_summary": {
+        "STABLE_PASS": 0,
+        "FLAKY": 1,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "3",
+        "--minimum-runs",
+        "2",
+        "--no-store"
+      ],
+      "runs": 3,
+      "minimum_runs": 2,
+      "tests": {
+        "test_simulated_flaky.py::test_deterministically_alternating": "FLAKY"
+      },
+      "baseline_runs": 3,
+      "runner_entrypoint": "runvariance.execution.runner.ExecutionRunner.run"
+    },
+    "order-dependent": {
+      "directory": "projects/order-dependent",
+      "behaviour": "Two tests share module-level state; result depends on collection order.",
+      "expected_summary": {
+        "STABLE_PASS": 1,
+        "FLAKY": 1,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "note": "The producer always passes. The consumer fails only when randomized collection places it before the producer; the fixed seed schedule in the benchmark has been validated against this ground truth.",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "5",
+        "--minimum-runs",
+        "3",
+        "--random-order",
+        "--seed",
+        "42",
+        "--no-store"
+      ],
+      "runs": 5,
+      "minimum_runs": 3,
+      "tests": {
+        "test_shared_state.py::test_01_prepare_shared_state": "STABLE_PASS",
+        "test_shared_state.py::test_02_consume_shared_state": "FLAKY"
+      },
+      "baseline_runs": 3,
+      "random_order": true,
+      "seed": 42,
+      "runner_entrypoint": "runvariance.execution.runner.ExecutionRunner.run"
+    },
+    "timing-sensitive": {
+      "directory": "projects/timing-sensitive",
+      "behaviour": "Tests always pass but use deterministic run-index-dependent sleeps, producing measurable runtime CV.",
+      "expected_summary": {
+        "STABLE_PASS": 2,
+        "FLAKY": 0,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "3",
+        "--minimum-runs",
+        "2",
+        "--no-store"
+      ],
+      "runs": 3,
+      "minimum_runs": 2,
+      "tests": {
+        "test_timing.py::test_fast_path": "STABLE_PASS",
+        "test_timing.py::test_slow_path": "STABLE_PASS"
+      },
+      "assert_high_cv": true,
+      "minimum_duration_cv": 0.1,
+      "baseline_runs": 3,
+      "runner_entrypoint": "runvariance.execution.runner.ExecutionRunner.run"
+    },
+    "external-service": {
+      "directory": "projects/external-service",
+      "behaviour": "The simulated service alternates availability by repetition when RUNVARIANCE_EXTERNAL_SERVICE=0.",
+      "expected_summary": {
+        "STABLE_PASS": 0,
+        "FLAKY": 1,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "3",
+        "--minimum-runs",
+        "2",
+        "--no-store"
+      ],
+      "runs": 3,
+      "minimum_runs": 2,
+      "env": {
+        "RUNVARIANCE_EXTERNAL_SERVICE": "0"
+      },
+      "tests": {
+        "test_external_service.py::test_depends_on_service": "FLAKY"
+      },
+      "baseline_runs": 3,
+      "runner_entrypoint": "runvariance.execution.runner.ExecutionRunner.run"
+    }
+  },
+  "metrics": {
+    "precision": "TP / (TP + FP) — of tests classified FLAKY, how many truly are.",
+    "recall": "TP / (TP + FN) — of truly flaky tests, how many were detected.",
+    "false_positive_rate": "FP / (FP + TN) — stable tests wrongly classified as unstable.",
+    "execution_overhead": "Average wall-clock time per repetition with FlakeScope divided by baseline pytest execution time per repetition (descriptive; affected by host noise)."
+  }
+}

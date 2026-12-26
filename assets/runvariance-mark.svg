@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">RunVariance mark</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c4650"/>
+      <stop offset="1" stop-color="#14283a"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#g)"/>
+  <path d="M31 30h39c18 0 28 9 28 24 0 12-7 20-19 23l22 24H77L58 80H49v25H31V30zm18 16v19h19c8 0 12-3 12-10s-4-9-12-9H49z" fill="#61dccb"/>
+  <path d="M92 20v17m-8-8 8 8 8-8" fill="none" stroke="#e9f4f3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 112h94" fill="none" stroke="#61dccb" stroke-width="3" opacity=".55"/>
+</svg>

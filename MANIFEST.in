@@ -1,0 +1,20 @@
+include CITATION.cff
+include .runvariance.toml.example
+include README.md CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md LICENSE PUBLISHING.md
+recursive-include docs *.md
+recursive-include assets *.svg
+recursive-include examples *.py *.xml *.toml *.yml *.md *.html
+recursive-include schemas *.json
+recursive-include src/runvariance/reporting/templates *.j2
+recursive-include tests *.py
+
+recursive-include benchmark *.py *.json *.md *.ini
+
+# Exclude local execution artifacts and interpreter caches from source releases.
+prune .pytest_cache
+prune .mypy_cache
+prune .ruff_cache
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude .coverage .coverage.*
+global-exclude *.sqlite *.sqlite3 *.db

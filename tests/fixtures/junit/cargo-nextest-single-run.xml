@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="calc" tests="3" failures="1" skipped="0" errors="0" time="0.60">
+  <testcase classname="calc::tests" name="test_add" time="0.10"/>
+  <testcase classname="calc::tests" name="test_panic" time="0.05">
+    <failure message="panicked at 'assertion failed'" type="panic">src/tests.rs:10: panic: assertion failed</failure>
+  </testcase>
+  <testcase classname="calc::tests" name="test_sub" time="0.07"/>
+</testsuite>

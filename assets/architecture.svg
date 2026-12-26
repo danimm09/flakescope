@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" role="img" aria-labelledby="title desc">
+  <title id="title">RunVariance architecture</title>
+  <desc id="desc">Pytest execution and JUnit XML import feed normalized observations, analysis, local storage, and reports.</desc>
+  <defs>
+    <style>
+      .box{fill:#152236;stroke:#39516b;stroke-width:2}.box2{fill:#12313a;stroke:#31716f;stroke-width:2}
+      .head{fill:#67d9cb;font:700 17px Inter,Arial,sans-serif}.sub{fill:#b5c3d4;font:13px Inter,Arial,sans-serif}
+      .title{fill:#f1f5fb;font:750 22px Inter,Arial,sans-serif}.arrow{stroke:#62d5c7;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .muted{stroke:#91a5ba;stroke-width:2;fill:none;stroke-linecap:round;stroke-dasharray:6 6}
+    </style>
+  </defs>
+  <rect width="1160" height="560" rx="24" fill="#0b1423"/>
+  <text x="42" y="46" class="title">Two inputs. One normalized analysis model.</text>
+  <g transform="translate(42 92)"><rect class="box" width="300" height="102" rx="15"/><text class="head" x="150" y="39" text-anchor="middle">Native pytest runner</text><text class="sub" x="150" y="66" text-anchor="middle">Subprocesses · collection seeds</text><text class="sub" x="150" y="84" text-anchor="middle">setup / call / teardown phases</text></g>
+  <g transform="translate(42 238)"><rect class="box" width="300" height="102" rx="15"/><text class="head" x="150" y="39" text-anchor="middle">JUnit XML importer</text><text class="sub" x="150" y="66" text-anchor="middle">Common testsuite / testsuites dialects</text><text class="sub" x="150" y="84" text-anchor="middle">Outcome + total duration</text></g>
+  <path class="arrow" d="M342 143h65v72h39m-10-10 10 10-10 10"/>
+  <path class="arrow" d="M342 289h65v-74h39m-10-10 10 10-10 10"/>
+  <g transform="translate(455 160)"><rect class="box2" width="265" height="110" rx="15"/><text class="head" x="132" y="40" text-anchor="middle">Normalized observations</text><text class="sub" x="132" y="68" text-anchor="middle">Test identity · outcome · duration</text><text class="sub" x="132" y="88" text-anchor="middle">Phase evidence when available</text></g>
+  <path class="arrow" d="M720 215h42m-10-10 10 10-10 10"/>
+  <g transform="translate(772 160)"><rect class="box2" width="340" height="110" rx="15"/><text class="head" x="170" y="40" text-anchor="middle">Analysis engine</text><text class="sub" x="170" y="68" text-anchor="middle">Outcome reliability · runtime distribution</text><text class="sub" x="170" y="88" text-anchor="middle">Collection gaps · patterns · comparisons</text></g>
+  <path class="arrow" d="M942 270v65h-181v38m-10-10 10 10 10-10"/>
+  <path class="arrow" d="M942 335h170v38m-10-10 10 10 10-10"/>
+  <g transform="translate(560 383)"><rect class="box" width="300" height="108" rx="15"/><text class="head" x="150" y="43" text-anchor="middle">SQLite history</text><text class="sub" x="150" y="72" text-anchor="middle">Local sessions · revisions · attempts</text></g>
+  <g transform="translate(900 383)"><rect class="box" width="212" height="108" rx="15"/><text class="head" x="106" y="43" text-anchor="middle">Reports</text><text class="sub" x="106" y="72" text-anchor="middle">HTML · JSON · Markdown</text></g>
+  <text x="44" y="510" class="sub">No hosted service required · Import does not execute external test frameworks.</text>
+</svg>

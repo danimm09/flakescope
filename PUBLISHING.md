@@ -1,0 +1,96 @@
+# Publishing FlakeScope
+
+Current source version: `0.3.0a10` (alpha). This is a source candidate; it is **not** a published PyPI release until the release workflow and project page confirm it.
+
+## Existing GitHub repository
+
+The public repository already exists at <https://github.com/danimm09/flakescope>. Do not create a second repository or run `git init` when applying this source archive.
+
+1. Clone the existing repository (or make a backup of your current working tree).
+2. Create a review branch, for example `git switch -c quality/flakescope-0.3.0a10`.
+3. Extract the source archive over the working tree, preserving the existing `.git` directory.
+4. Review `git status` and `git diff` before staging. Keep any unrelated local work.
+5. Run the full validation commands below and inspect the resulting GitHub Actions checks after pushing the branch.
+
+Suggested repository description:
+
+> Local-first test reliability and runtime-regression intelligence for pytest and compatible JUnit XML reports.
+
+Suggested topics: `python`, `pytest`, `flaky-tests`, `test-reliability`, `junit-xml`, `runtime-analysis`, `quality-engineering`, `developer-tools`, `github-actions`, `testing`.
+
+## Validate before release
+
+Run in a clean Python 3.11+ environment:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+python -m compileall -q src tests benchmark
+
+# Run the same isolated groups used by CI. Keep integration groups separate:
+python -m pytest --cov=runvariance --cov-report= -q tests/unit
+python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/e2e
+python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_execution.py
+python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_junit_ingest.py
+python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_reports.py
+python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_storage.py
+python -m coverage report --fail-under=75
+
+ruff check .
+mypy src/runvariance
+python -m build --sdist --wheel
+python benchmark/run_benchmark.py
+```
+
+Then install the built wheel in a separate clean environment and check both CLI entry points:
+
+```bash
+flakescope version
+runvariance version
+flakescope --help
+```
+
+Before announcing a release, also:
+
+- Confirm the GitHub Actions matrix passes on Ubuntu, Windows, and macOS for every supported Python version.
+- Inspect CodeQL and dependency-review results; do not treat a green unit suite as a security certification.
+- Validate JUnit fixtures and add sanitized exports from additional real runners when compatibility is claimed.
+- Run `python benchmark/run_benchmark.py`; publish the output only with its corpus revision, machine/runtime metadata, and exact invocation.
+- Test the official GitHub Action in a separate consumer repository, not only inside this repository.
+- Review the security policy, changelog, report schema, license, and release notes.
+- Enable private vulnerability reporting in the repository's Security settings.
+
+## Package and CLI names
+
+The product is **FlakeScope**. The Python distribution/import namespace remains `runvariance` for compatibility, so the package installation name is currently `runvariance`. The preferred CLI is `flakescope`; `runvariance` and `python -m runvariance` remain compatibility entry points.
+
+Verify the `runvariance` distribution name and metadata directly on PyPI immediately before the first upload. Do not assume the package name is available or that an upload has already occurred.
+
+## Build locally
+
+```bash
+python -m pip install --upgrade build
+python -m build --sdist --wheel
+```
+
+Artifacts are written to `dist/`.
+
+## Publish through GitHub Actions
+
+The repository contains `.github/workflows/publish.yml`. It publishes on `v*` tags using PyPI Trusted Publishing. Configure the matching PyPI trusted publisher for the `danimm09/flakescope` repository and the `pypi` GitHub environment before creating a tag.
+
+The tag must match the version in `pyproject.toml`. For this candidate, that would be `v0.3.0a10` **only after** the complete release checklist passes. Do not publish an alpha merely because the package builds.
+
+## Install after publication
+
+Once the release is visible on PyPI:
+
+```bash
+python -m pip install runvariance
+flakescope --help
+# Compatibility:
+runvariance --help
+python -m runvariance --help
+```
+
+For isolated CLI installs, use `pipx install runvariance` or `uv tool install runvariance`.

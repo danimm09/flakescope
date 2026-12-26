@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="github.com/example/calc" tests="3" failures="1" skipped="0" errors="0" time="0.80">
+  <testcase classname="CalcTest" name="TestAdd" time="0.10"/>
+  <testcase classname="CalcTest" name="TestDivideByZero" time="0.05">
+    <failure message="division by zero" type="runtime_error">runtime error: division by zero</failure>
+  </testcase>
+  <testcase classname="CalcTest" name="TestMultiply" time="0.08"/>
+</testsuite>

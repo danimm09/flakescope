@@ -1,0 +1,69 @@
+name: JUnit Compatibility Report
+description: Report JUnit XML compatibility with a specific test runner
+title: "[JUnit] "
+labels: ["compatibility", "junit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us expand RunVariance's JUnit compatibility matrix. Please attach a
+        sanitized sample of the JUnit XML your runner produces. Never include
+        secrets, personal data, or proprietary test output.
+  - type: input
+    id: runner-name
+    attributes:
+      label: Test runner
+      description: Which runner produced this JUnit XML?
+      placeholder: "Jest, Playwright, Maven Surefire, Gradle, gotestsum, cargo-nextest, dotnet test, PHPUnit, RSpec..."
+    validations:
+      required: true
+  - type: input
+    id: runner-version
+    attributes:
+      label: Runner version
+      description: What version of the runner are you using?
+      placeholder: "8.2.3"
+    validations:
+      required: true
+  - type: input
+    id: operating-system
+    attributes:
+      label: Operating system
+      description: Which OS are you on?
+      placeholder: "Windows 11 / macOS 15 / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: junit-sample
+    attributes:
+      label: Sanitized JUnit XML sample
+      description: Paste a minimal, sanitized JUnit XML sample from your runner. Remove any secrets, tokens, personal data, or proprietary values.
+      render: xml
+      placeholder: |
+        <?xml version="1.0" encoding="utf-8"?>
+        <testsuite name="..." tests="1" ...>
+          <testcase classname="..." name="..." time="..."/>
+        </testsuite>
+    validations:
+      required: true
+  - type: textarea
+    id: observed-behavior
+    attributes:
+      label: Observed behavior
+      description: What happened when you imported this report with `runvariance import`? Any errors or misclassifications?
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Any runner configuration, command line, or environment details.
+    validations:
+      required: false

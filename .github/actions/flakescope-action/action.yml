@@ -1,0 +1,151 @@
+name: "FlakeScope Test Reliability"
+description: >
+  Analyze test outcome reliability and runtime variance in GitHub Actions.
+  Runs the checked-out FlakeScope version, writes a GitHub Actions job summary,
+  uploads self-contained reports, and can fail a job when flaky tests are detected.
+author: danimm09
+branding:
+  icon: "alert-circle"
+  color: "blue"
+
+inputs:
+  mode:
+    description: "native (run pytest repeatedly) or import (analyze existing JUnit XML)."
+    required: false
+    default: "native"
+  junit-path:
+    description: "JUnit XML file, directory, or glob (used when mode=import)."
+    required: false
+    default: ""
+  group-by-parent:
+    description: "Treat all XML files in each immediate parent directory as one suite run."
+    required: false
+    default: "false"
+  runs:
+    description: "Number of full test-suite repetitions (native mode)."
+    required: false
+    default: "10"
+  minimum-runs:
+    description: "Minimum valid observations required to classify a test."
+    required: false
+    default: "5"
+  fail-on-flaky:
+    description: "Exit with code 1 when any flaky test is detected (quality gate)."
+    required: false
+    default: "false"
+  allow-partial:
+    description: "Return success when some repetitions fail but usable results remain."
+    required: false
+    default: "false"
+  random-order:
+    description: "Shuffle pytest collection order with a reproducible seed."
+    required: false
+    default: "false"
+  seed:
+    description: "Base seed for reproducible randomized ordering (implies random-order)."
+    required: false
+    default: ""
+  source-revision:
+    description: "Commit SHA or source revision for this session."
+    required: false
+    default: "${{ github.sha }}"
+  python-version:
+    description: "Python interpreter version."
+    required: false
+    default: "3.12"
+  report-dir:
+    description: "Directory where FlakeScope writes HTML and JSON reports."
+    required: false
+    default: "flakescope-reports"
+  test-paths:
+    description: "Optional pytest targets, space-separated."
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python ${{ inputs.python-version }}
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: "pip"
+
+    - name: Install the checked-out FlakeScope version and pytest
+      shell: bash
+      env:
+        FLAKESCOPE_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        python -m pip install --upgrade pip
+        python -m pip install pytest "${FLAKESCOPE_ACTION_PATH}/../../.."
+
+    - name: Analyze test reliability (native pytest)
+      if: inputs.mode == 'native'
+      shell: bash
+      env:
+        FLAKESCOPE_RUNS: ${{ inputs.runs }}
+        FLAKESCOPE_MINIMUM_RUNS: ${{ inputs.minimum-runs }}
+        FLAKESCOPE_FAIL_ON_FLAKY: ${{ inputs.fail-on-flaky }}
+        FLAKESCOPE_ALLOW_PARTIAL: ${{ inputs.allow-partial }}
+        FLAKESCOPE_RANDOM_ORDER: ${{ inputs.random-order }}
+        FLAKESCOPE_SEED: ${{ inputs.seed }}
+        FLAKESCOPE_SOURCE_REVISION: ${{ inputs.source-revision }}
+        FLAKESCOPE_REPORT_DIR: ${{ inputs.report-dir }}
+        FLAKESCOPE_TEST_PATHS: ${{ inputs.test-paths }}
+      run: |
+        set -euo pipefail
+        args=(run --runs "$FLAKESCOPE_RUNS" --minimum-runs "$FLAKESCOPE_MINIMUM_RUNS"
+              --report-dir "$FLAKESCOPE_REPORT_DIR" --github-summary)
+        if [[ -n "$FLAKESCOPE_SOURCE_REVISION" ]]; then
+          args+=(--source-revision "$FLAKESCOPE_SOURCE_REVISION")
+        fi
+        [[ "$FLAKESCOPE_FAIL_ON_FLAKY" == "true" ]] && args+=(--fail-on-flaky)
+        [[ "$FLAKESCOPE_ALLOW_PARTIAL" == "true" ]] && args+=(--allow-partial)
+        if [[ "$FLAKESCOPE_RANDOM_ORDER" == "true" ]]; then
+          args+=(--random-order)
+        fi
+        if [[ -n "$FLAKESCOPE_SEED" ]]; then
+          args+=(--seed "$FLAKESCOPE_SEED")
+        fi
+        if [[ -n "$FLAKESCOPE_TEST_PATHS" ]]; then
+          read -r -a targets <<< "$FLAKESCOPE_TEST_PATHS"
+          args+=(-- "${targets[@]}")
+        fi
+        python -m runvariance "${args[@]}"
+
+    - name: Analyze test reliability (import JUnit XML)
+      if: inputs.mode == 'import'
+      shell: bash
+      env:
+        FLAKESCOPE_JUNIT_PATH: ${{ inputs.junit-path }}
+        FLAKESCOPE_GROUP_BY_PARENT: ${{ inputs.group-by-parent }}
+        FLAKESCOPE_MINIMUM_RUNS: ${{ inputs.minimum-runs }}
+        FLAKESCOPE_FAIL_ON_FLAKY: ${{ inputs.fail-on-flaky }}
+        FLAKESCOPE_ALLOW_PARTIAL: ${{ inputs.allow-partial }}
+        FLAKESCOPE_SOURCE_REVISION: ${{ inputs.source-revision }}
+        FLAKESCOPE_REPORT_DIR: ${{ inputs.report-dir }}
+      run: |
+        set -euo pipefail
+        if [[ -z "$FLAKESCOPE_JUNIT_PATH" ]]; then
+          echo "junit-path is required when mode=import" >&2
+          exit 2
+        fi
+        args=(import "$FLAKESCOPE_JUNIT_PATH" --minimum-runs "$FLAKESCOPE_MINIMUM_RUNS"
+              --report-dir "$FLAKESCOPE_REPORT_DIR" --github-summary)
+        if [[ -n "$FLAKESCOPE_SOURCE_REVISION" ]]; then
+          args+=(--source-revision "$FLAKESCOPE_SOURCE_REVISION")
+        fi
+        [[ "$FLAKESCOPE_GROUP_BY_PARENT" == "true" ]] && args+=(--group-by-parent)
+        [[ "$FLAKESCOPE_FAIL_ON_FLAKY" == "true" ]] && args+=(--fail-on-flaky)
+        [[ "$FLAKESCOPE_ALLOW_PARTIAL" == "true" ]] && args+=(--allow-partial)
+        python -m runvariance "${args[@]}"
+
+    - name: Upload FlakeScope reports
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: flakescope-reports
+        path: ${{ inputs.report-dir }}/
+        if-no-files-found: ignore
+        retention-days: 7
