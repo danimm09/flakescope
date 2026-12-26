@@ -1,0 +1,2806 @@
+{
+  "benchmark_version": "1.0.0",
+  "corpus_version": "1.0.0",
+  "generated_at": "2026-12-16T18:45:11+00:00",
+  "run_id": "6ca6271bd8a9",
+  "environment": {
+    "python_version": "3.15.1 (tags/v3.15.1:c37e74c, Oct 21 2026, 06:24:08) [MSC v.1951 64 bit (AMD64)]",
+    "pytest_version": "9.2.0",
+    "platform": "win32",
+    "runvariance_version": "RunVariance 0.3.0a5"
+  },
+  "aggregate": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "tn": 426,
+    "precision": null,
+    "recall": 0.0,
+    "false_positive_rate": 0.0
+  },
+  "projects": [
+    {
+      "name": "stable",
+      "project_directory": "projects/stable",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "5",
+        "--minimum-runs",
+        "3",
+        "--no-store"
+      ],
+      "env": {},
+      "runs": 5,
+      "minimum_runs": 3,
+      "returncode": 0,
+      "runvariance_wall_seconds": 53.9954,
+      "baseline_pytest_wall_seconds": 0.0008,
+      "execution_overhead": 69260.4474,
+      "peak_rss_kb": null,
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-41d2b5915897.json",
+      "expected_summary": {
+        "STABLE_PASS": 2,
+        "FLAKY": 0,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "per_test": {
+        "test_stable.py::test_addition": {
+          "expected": "STABLE_PASS",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        },
+        "test_stable.py::test_string_normalization": {
+          "expected": "STABLE_PASS",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_doctor_allows_junit_only_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_doctor_detects_node_and_go_projects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_import_alias_accepts_junit_file": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_init_cli_creates_config": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_run_partial_session_fails_closed_unless_allowed": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_version_cli": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_repeat.py::test_repeat_command_runs_external_runner_and_reports_flakiness": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_repeat.py::test_repeat_requires_command_after_separator": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_workflow.py::test_cli_full_workflow": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_detects_deterministic_flaky_case": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_does_not_inherit_parent_coverage_instrumentation": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_records_reproducible_random_order_seed": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_group_by_parent_combines_sharded_reports_into_full_suite_runs": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_grouped_run_with_invalid_shard_is_discarded_as_incomplete": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_ingest_junit_can_fail_pipeline_on_flaky_results": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_ingest_junit_cli_persists_flaky_history_and_reports": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_partial_junit_import_requires_explicit_opt_in": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_reports.py::test_reports_are_generated_and_html_escapes_test_names": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_random_order_metadata_round_trips": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_schema_v1_database_is_migrated": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_session_round_trip": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_classifier.py::test_assertion_category": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_classifier.py::test_timeout_category": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_defaults_load_without_file": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_init_refuses_overwrite": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_init_writes_configuration": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_invalid_report_format_is_rejected": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_random_order_settings_are_configurable": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_seed_must_fit_unsigned_32_bit_range": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_unknown_keys_are_rejected": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_all_fail_is_stable_fail": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_all_pass_is_stable_pass": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_mixed_results_are_flaky_after_minimum_observations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_phase_timing_and_collection_gaps_are_reported": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_skips_are_excluded_from_rate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_too_few_observations_are_inconclusive": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_wilson_interval_is_bounded_and_contains_estimate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_different_error_types_are_separate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_groups_similar_failures": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_ignores_passing_tests": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_uses_session_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_normalize_error_text_none_returns_none": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_normalize_error_text_replaces_variable_values": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_github_summary.py::test_github_summary_prioritizes_observed_flaky_tests_and_escapes_cells": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_explicit_interpreter_must_exist": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_explicit_interpreter_must_have_pytest": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_prefers_project_virtual_environment_when_it_has_pytest": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_uses_runvariance_python_override_before_project_venv": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_junit_error_is_not_misclassified_as_assertion_failure": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_parse_junit_namespace_failures_skips_and_durations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_doctype_and_entity_declarations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_duplicate_test_identity_within_a_run": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_reports_over_size_limit": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_utf16_doctype_and_entity_declarations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_resolves_files_directories_and_globs": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_compatibility.py::test_parse_real_runner_durations_are_preserved": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_compatibility.py::test_parse_real_runner_junit_dialects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_failure_patterns_group_assertion_failures": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_flaky_recommendations_include_isolation_and_state_checks": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_triage_prioritizes_high_runtime_variability_without_calling_it_flaky": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_triage_threshold_can_be_lowered_and_validated": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_completes_normally_and_captures_output": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_missing_command_raises_os_error": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_respects_timeout_and_terminates": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_additional_ecosystems": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_dotnet_solutions_and_projects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_multiple_ecosystems_in_a_monorepo": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_unknown_project_still_has_no_false_detection": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_groups_phases": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_sanitizes_non_finite_durations_and_untrusted_error_values": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_skips_corrupt_lines_and_keeps_following_events": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_collection_order_is_unchanged_when_disabled": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_collection_order_shuffle_is_repeatable": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_runner_gives_guidance_when_pytest_is_missing": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_detects_duration_regression": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_detects_improvement": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_different_tests_are_ignored": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_flags_non_equivalent_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_skips_insufficient_observations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_render_argument_only_replaces_documented_tokens": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_accepts_configured_runner_exit_code": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_collects_xml_and_accepts_test_failure_exit_code": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_does_not_inherit_parent_coverage_instrumentation": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_marks_missing_reports_as_errors": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        }
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 86
+      },
+      "precision": null,
+      "recall": null,
+      "false_positive_rate": 0.0
+    },
+    {
+      "name": "flaky",
+      "project_directory": "projects/flaky",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "10",
+        "--minimum-runs",
+        "5",
+        "--no-store"
+      ],
+      "env": {},
+      "runs": 10,
+      "minimum_runs": 5,
+      "returncode": 0,
+      "runvariance_wall_seconds": 108.0433,
+      "baseline_pytest_wall_seconds": 0.0026,
+      "execution_overhead": 41231.5878,
+      "peak_rss_kb": null,
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-675d36f74591.json",
+      "expected_summary": {
+        "STABLE_PASS": 0,
+        "FLAKY": 1,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "per_test": {
+        "test_simulated_flaky.py::test_deterministically_alternating": {
+          "expected": "FLAKY",
+          "observed": null,
+          "match": false,
+          "bucket": "fn"
+        },
+        "tests/e2e/test_cli.py::test_doctor_allows_junit_only_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_doctor_detects_node_and_go_projects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_import_alias_accepts_junit_file": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_init_cli_creates_config": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_run_partial_session_fails_closed_unless_allowed": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_version_cli": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_repeat.py::test_repeat_command_runs_external_runner_and_reports_flakiness": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_repeat.py::test_repeat_requires_command_after_separator": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_workflow.py::test_cli_full_workflow": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_detects_deterministic_flaky_case": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_does_not_inherit_parent_coverage_instrumentation": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_records_reproducible_random_order_seed": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_group_by_parent_combines_sharded_reports_into_full_suite_runs": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_grouped_run_with_invalid_shard_is_discarded_as_incomplete": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_ingest_junit_can_fail_pipeline_on_flaky_results": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_ingest_junit_cli_persists_flaky_history_and_reports": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_partial_junit_import_requires_explicit_opt_in": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_reports.py::test_reports_are_generated_and_html_escapes_test_names": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_random_order_metadata_round_trips": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_schema_v1_database_is_migrated": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_session_round_trip": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_classifier.py::test_assertion_category": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_classifier.py::test_timeout_category": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_defaults_load_without_file": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_init_refuses_overwrite": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_init_writes_configuration": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_invalid_report_format_is_rejected": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_random_order_settings_are_configurable": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_seed_must_fit_unsigned_32_bit_range": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_unknown_keys_are_rejected": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_all_fail_is_stable_fail": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_all_pass_is_stable_pass": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_mixed_results_are_flaky_after_minimum_observations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_phase_timing_and_collection_gaps_are_reported": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_skips_are_excluded_from_rate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_too_few_observations_are_inconclusive": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_wilson_interval_is_bounded_and_contains_estimate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_different_error_types_are_separate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_groups_similar_failures": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_ignores_passing_tests": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_uses_session_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_normalize_error_text_none_returns_none": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_normalize_error_text_replaces_variable_values": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_github_summary.py::test_github_summary_prioritizes_observed_flaky_tests_and_escapes_cells": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_explicit_interpreter_must_exist": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_explicit_interpreter_must_have_pytest": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_prefers_project_virtual_environment_when_it_has_pytest": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_uses_runvariance_python_override_before_project_venv": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_junit_error_is_not_misclassified_as_assertion_failure": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_parse_junit_namespace_failures_skips_and_durations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_doctype_and_entity_declarations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_duplicate_test_identity_within_a_run": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_reports_over_size_limit": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_utf16_doctype_and_entity_declarations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_resolves_files_directories_and_globs": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_compatibility.py::test_parse_real_runner_durations_are_preserved": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_compatibility.py::test_parse_real_runner_junit_dialects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_failure_patterns_group_assertion_failures": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_flaky_recommendations_include_isolation_and_state_checks": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_triage_prioritizes_high_runtime_variability_without_calling_it_flaky": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_triage_threshold_can_be_lowered_and_validated": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_completes_normally_and_captures_output": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_missing_command_raises_os_error": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_respects_timeout_and_terminates": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_additional_ecosystems": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_dotnet_solutions_and_projects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_multiple_ecosystems_in_a_monorepo": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_unknown_project_still_has_no_false_detection": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_groups_phases": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_sanitizes_non_finite_durations_and_untrusted_error_values": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_skips_corrupt_lines_and_keeps_following_events": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_collection_order_is_unchanged_when_disabled": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_collection_order_shuffle_is_repeatable": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_runner_gives_guidance_when_pytest_is_missing": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_detects_duration_regression": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_detects_improvement": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_different_tests_are_ignored": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_flags_non_equivalent_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_skips_insufficient_observations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_render_argument_only_replaces_documented_tokens": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_accepts_configured_runner_exit_code": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_collects_xml_and_accepts_test_failure_exit_code": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_does_not_inherit_parent_coverage_instrumentation": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_marks_missing_reports_as_errors": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        }
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 84
+      },
+      "precision": null,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "name": "order-dependent",
+      "project_directory": "projects/order-dependent",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "10",
+        "--minimum-runs",
+        "5",
+        "--random-order",
+        "--seed",
+        "42",
+        "--no-store"
+      ],
+      "env": {},
+      "runs": 10,
+      "minimum_runs": 5,
+      "returncode": 0,
+      "runvariance_wall_seconds": 110.4601,
+      "baseline_pytest_wall_seconds": 0.0026,
+      "execution_overhead": 41998.4315,
+      "peak_rss_kb": null,
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-f1c3487f5cd7.json",
+      "expected_summary": {
+        "STABLE_PASS": 0,
+        "FLAKY": 0,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 2,
+        "ERROR": 0
+      },
+      "per_test": {
+        "test_shared_state.py::test_01_prepare_shared_state": {
+          "expected": "INCONCLUSIVE",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        },
+        "test_shared_state.py::test_02_consume_shared_state": {
+          "expected": "INCONCLUSIVE",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_doctor_allows_junit_only_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_doctor_detects_node_and_go_projects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_import_alias_accepts_junit_file": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_init_cli_creates_config": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_run_partial_session_fails_closed_unless_allowed": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_version_cli": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_repeat.py::test_repeat_command_runs_external_runner_and_reports_flakiness": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_repeat.py::test_repeat_requires_command_after_separator": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_workflow.py::test_cli_full_workflow": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_detects_deterministic_flaky_case": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_does_not_inherit_parent_coverage_instrumentation": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_records_reproducible_random_order_seed": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_group_by_parent_combines_sharded_reports_into_full_suite_runs": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_grouped_run_with_invalid_shard_is_discarded_as_incomplete": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_ingest_junit_can_fail_pipeline_on_flaky_results": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_ingest_junit_cli_persists_flaky_history_and_reports": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_partial_junit_import_requires_explicit_opt_in": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_reports.py::test_reports_are_generated_and_html_escapes_test_names": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_random_order_metadata_round_trips": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_schema_v1_database_is_migrated": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_session_round_trip": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_classifier.py::test_assertion_category": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_classifier.py::test_timeout_category": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_defaults_load_without_file": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_init_refuses_overwrite": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_init_writes_configuration": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_invalid_report_format_is_rejected": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_random_order_settings_are_configurable": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_seed_must_fit_unsigned_32_bit_range": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_unknown_keys_are_rejected": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_all_fail_is_stable_fail": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_all_pass_is_stable_pass": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_mixed_results_are_flaky_after_minimum_observations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_phase_timing_and_collection_gaps_are_reported": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_skips_are_excluded_from_rate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_too_few_observations_are_inconclusive": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_wilson_interval_is_bounded_and_contains_estimate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_different_error_types_are_separate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_groups_similar_failures": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_ignores_passing_tests": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_uses_session_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_normalize_error_text_none_returns_none": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_normalize_error_text_replaces_variable_values": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_github_summary.py::test_github_summary_prioritizes_observed_flaky_tests_and_escapes_cells": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_explicit_interpreter_must_exist": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_explicit_interpreter_must_have_pytest": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_prefers_project_virtual_environment_when_it_has_pytest": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_uses_runvariance_python_override_before_project_venv": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_junit_error_is_not_misclassified_as_assertion_failure": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_parse_junit_namespace_failures_skips_and_durations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_doctype_and_entity_declarations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_duplicate_test_identity_within_a_run": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_reports_over_size_limit": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_utf16_doctype_and_entity_declarations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_resolves_files_directories_and_globs": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_compatibility.py::test_parse_real_runner_durations_are_preserved": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_compatibility.py::test_parse_real_runner_junit_dialects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_failure_patterns_group_assertion_failures": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_flaky_recommendations_include_isolation_and_state_checks": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_triage_prioritizes_high_runtime_variability_without_calling_it_flaky": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_triage_threshold_can_be_lowered_and_validated": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_completes_normally_and_captures_output": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_missing_command_raises_os_error": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_respects_timeout_and_terminates": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_additional_ecosystems": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_dotnet_solutions_and_projects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_multiple_ecosystems_in_a_monorepo": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_unknown_project_still_has_no_false_detection": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_groups_phases": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_sanitizes_non_finite_durations_and_untrusted_error_values": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_skips_corrupt_lines_and_keeps_following_events": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_collection_order_is_unchanged_when_disabled": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_collection_order_shuffle_is_repeatable": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_runner_gives_guidance_when_pytest_is_missing": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_detects_duration_regression": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_detects_improvement": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_different_tests_are_ignored": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_flags_non_equivalent_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_skips_insufficient_observations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_render_argument_only_replaces_documented_tokens": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_accepts_configured_runner_exit_code": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_collects_xml_and_accepts_test_failure_exit_code": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_does_not_inherit_parent_coverage_instrumentation": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_marks_missing_reports_as_errors": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        }
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 86
+      },
+      "precision": null,
+      "recall": null,
+      "false_positive_rate": 0.0
+    },
+    {
+      "name": "timing-sensitive",
+      "project_directory": "projects/timing-sensitive",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "8",
+        "--minimum-runs",
+        "4",
+        "--no-store"
+      ],
+      "env": {},
+      "runs": 8,
+      "minimum_runs": 4,
+      "returncode": 0,
+      "runvariance_wall_seconds": 88.7267,
+      "baseline_pytest_wall_seconds": 0.0022,
+      "execution_overhead": 40545.9305,
+      "peak_rss_kb": null,
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-a49c192016e1.json",
+      "expected_summary": {
+        "STABLE_PASS": 2,
+        "FLAKY": 0,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "per_test": {
+        "test_timing.py::test_fast_path": {
+          "expected": "STABLE_PASS",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        },
+        "test_timing.py::test_slow_path": {
+          "expected": "STABLE_PASS",
+          "observed": null,
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_doctor_allows_junit_only_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_doctor_detects_node_and_go_projects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_import_alias_accepts_junit_file": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_init_cli_creates_config": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_run_partial_session_fails_closed_unless_allowed": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_version_cli": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_repeat.py::test_repeat_command_runs_external_runner_and_reports_flakiness": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_repeat.py::test_repeat_requires_command_after_separator": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_workflow.py::test_cli_full_workflow": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_detects_deterministic_flaky_case": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_does_not_inherit_parent_coverage_instrumentation": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_records_reproducible_random_order_seed": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_group_by_parent_combines_sharded_reports_into_full_suite_runs": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_grouped_run_with_invalid_shard_is_discarded_as_incomplete": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_ingest_junit_can_fail_pipeline_on_flaky_results": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_ingest_junit_cli_persists_flaky_history_and_reports": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_partial_junit_import_requires_explicit_opt_in": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_reports.py::test_reports_are_generated_and_html_escapes_test_names": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_random_order_metadata_round_trips": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_schema_v1_database_is_migrated": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_session_round_trip": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_classifier.py::test_assertion_category": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_classifier.py::test_timeout_category": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_defaults_load_without_file": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_init_refuses_overwrite": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_init_writes_configuration": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_invalid_report_format_is_rejected": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_random_order_settings_are_configurable": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_seed_must_fit_unsigned_32_bit_range": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_unknown_keys_are_rejected": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_all_fail_is_stable_fail": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_all_pass_is_stable_pass": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_mixed_results_are_flaky_after_minimum_observations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_phase_timing_and_collection_gaps_are_reported": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_skips_are_excluded_from_rate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_too_few_observations_are_inconclusive": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_wilson_interval_is_bounded_and_contains_estimate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_different_error_types_are_separate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_groups_similar_failures": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_ignores_passing_tests": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_uses_session_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_normalize_error_text_none_returns_none": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_normalize_error_text_replaces_variable_values": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_github_summary.py::test_github_summary_prioritizes_observed_flaky_tests_and_escapes_cells": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_explicit_interpreter_must_exist": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_explicit_interpreter_must_have_pytest": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_prefers_project_virtual_environment_when_it_has_pytest": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_uses_runvariance_python_override_before_project_venv": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_junit_error_is_not_misclassified_as_assertion_failure": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_parse_junit_namespace_failures_skips_and_durations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_doctype_and_entity_declarations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_duplicate_test_identity_within_a_run": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_reports_over_size_limit": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_utf16_doctype_and_entity_declarations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_resolves_files_directories_and_globs": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_compatibility.py::test_parse_real_runner_durations_are_preserved": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_compatibility.py::test_parse_real_runner_junit_dialects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_failure_patterns_group_assertion_failures": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_flaky_recommendations_include_isolation_and_state_checks": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_triage_prioritizes_high_runtime_variability_without_calling_it_flaky": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_triage_threshold_can_be_lowered_and_validated": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_completes_normally_and_captures_output": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_missing_command_raises_os_error": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_respects_timeout_and_terminates": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_additional_ecosystems": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_dotnet_solutions_and_projects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_multiple_ecosystems_in_a_monorepo": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_unknown_project_still_has_no_false_detection": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_groups_phases": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_sanitizes_non_finite_durations_and_untrusted_error_values": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_skips_corrupt_lines_and_keeps_following_events": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_collection_order_is_unchanged_when_disabled": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_collection_order_shuffle_is_repeatable": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_runner_gives_guidance_when_pytest_is_missing": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_detects_duration_regression": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_detects_improvement": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_different_tests_are_ignored": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_flags_non_equivalent_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_skips_insufficient_observations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_render_argument_only_replaces_documented_tokens": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_accepts_configured_runner_exit_code": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_collects_xml_and_accepts_test_failure_exit_code": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_does_not_inherit_parent_coverage_instrumentation": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_marks_missing_reports_as_errors": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        }
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 86
+      },
+      "precision": null,
+      "recall": null,
+      "false_positive_rate": 0.0
+    },
+    {
+      "name": "external-service",
+      "project_directory": "projects/external-service",
+      "command": [
+        "python",
+        "-m",
+        "runvariance",
+        "run",
+        "--runs",
+        "10",
+        "--minimum-runs",
+        "5",
+        "--no-store"
+      ],
+      "env": {
+        "RUNVARIANCE_EXTERNAL_SERVICE": "0"
+      },
+      "runs": 10,
+      "minimum_runs": 5,
+      "returncode": 0,
+      "runvariance_wall_seconds": 107.3295,
+      "baseline_pytest_wall_seconds": 0.0026,
+      "execution_overhead": 40506.2963,
+      "peak_rss_kb": null,
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-fd326c8648c5.json",
+      "expected_summary": {
+        "STABLE_PASS": 0,
+        "FLAKY": 1,
+        "STABLE_FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "ERROR": 0
+      },
+      "per_test": {
+        "test_external_service.py::test_depends_on_service": {
+          "expected": "FLAKY",
+          "observed": null,
+          "match": false,
+          "bucket": "fn"
+        },
+        "tests/e2e/test_cli.py::test_doctor_allows_junit_only_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_doctor_detects_node_and_go_projects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_import_alias_accepts_junit_file": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_init_cli_creates_config": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_run_partial_session_fails_closed_unless_allowed": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli.py::test_version_cli": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_repeat.py::test_repeat_command_runs_external_runner_and_reports_flakiness": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_repeat.py::test_repeat_requires_command_after_separator": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/e2e/test_cli_workflow.py::test_cli_full_workflow": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_detects_deterministic_flaky_case": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_does_not_inherit_parent_coverage_instrumentation": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_execution.py::test_runner_records_reproducible_random_order_seed": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_group_by_parent_combines_sharded_reports_into_full_suite_runs": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_grouped_run_with_invalid_shard_is_discarded_as_incomplete": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_ingest_junit_can_fail_pipeline_on_flaky_results": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_ingest_junit_cli_persists_flaky_history_and_reports": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_junit_ingest.py::test_partial_junit_import_requires_explicit_opt_in": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_reports.py::test_reports_are_generated_and_html_escapes_test_names": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_random_order_metadata_round_trips": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_schema_v1_database_is_migrated": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/integration/test_storage.py::test_session_round_trip": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_classifier.py::test_assertion_category": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_classifier.py::test_timeout_category": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_defaults_load_without_file": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_init_refuses_overwrite": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_init_writes_configuration": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_invalid_report_format_is_rejected": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_random_order_settings_are_configurable": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_seed_must_fit_unsigned_32_bit_range": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_config.py::test_unknown_keys_are_rejected": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_all_fail_is_stable_fail": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_all_pass_is_stable_pass": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_mixed_results_are_flaky_after_minimum_observations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_phase_timing_and_collection_gaps_are_reported": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_skips_are_excluded_from_rate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_too_few_observations_are_inconclusive": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_detector.py::test_wilson_interval_is_bounded_and_contains_estimate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_different_error_types_are_separate": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_groups_similar_failures": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_ignores_passing_tests": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_extract_fingerprints_uses_session_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_normalize_error_text_none_returns_none": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_fingerprints.py::test_normalize_error_text_replaces_variable_values": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_github_summary.py::test_github_summary_prioritizes_observed_flaky_tests_and_escapes_cells": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_explicit_interpreter_must_exist": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_explicit_interpreter_must_have_pytest": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_prefers_project_virtual_environment_when_it_has_pytest": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_interpreter.py::test_uses_runvariance_python_override_before_project_venv": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_junit_error_is_not_misclassified_as_assertion_failure": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_parse_junit_namespace_failures_skips_and_durations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_doctype_and_entity_declarations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_duplicate_test_identity_within_a_run": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_reports_over_size_limit": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_rejects_utf16_doctype_and_entity_declarations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_adapter.py::test_resolves_files_directories_and_globs": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_compatibility.py::test_parse_real_runner_durations_are_preserved": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_junit_compatibility.py::test_parse_real_runner_junit_dialects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_failure_patterns_group_assertion_failures": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_flaky_recommendations_include_isolation_and_state_checks": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_triage_prioritizes_high_runtime_variability_without_calling_it_flaky": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_patterns.py::test_triage_threshold_can_be_lowered_and_validated": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_completes_normally_and_captures_output": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_missing_command_raises_os_error": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_process.py::test_run_process_respects_timeout_and_terminates": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_additional_ecosystems": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_dotnet_solutions_and_projects": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_detects_multiple_ecosystems_in_a_monorepo": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_project_discovery.py::test_unknown_project_still_has_no_false_detection": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_groups_phases": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_sanitizes_non_finite_durations_and_untrusted_error_values": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_pytest_adapter.py::test_parse_events_skips_corrupt_lines_and_keeps_following_events": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_collection_order_is_unchanged_when_disabled": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_collection_order_shuffle_is_repeatable": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_random_order.py::test_runner_gives_guidance_when_pytest_is_missing": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_detects_duration_regression": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_detects_improvement": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_different_tests_are_ignored": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_flags_non_equivalent_environment": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_regressions.py::test_compare_sessions_skips_insufficient_observations": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_render_argument_only_replaces_documented_tokens": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_accepts_configured_runner_exit_code": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_collects_xml_and_accepts_test_failure_exit_code": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_does_not_inherit_parent_coverage_instrumentation": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        },
+        "tests/unit/test_repeat.py::test_repeat_external_command_marks_missing_reports_as_errors": {
+          "expected": null,
+          "observed": "STABLE_PASS",
+          "match": false,
+          "bucket": "tn"
+        }
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 84
+      },
+      "precision": null,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    }
+  ]
+}
