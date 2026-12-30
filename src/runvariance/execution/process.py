@@ -61,8 +61,14 @@ class _WindowsJob:
                 ("PeakJobMemoryUsed", ctypes.c_size_t),
             ]
 
+        # WinDLL/get_last_error are Windows-only. Resolve them dynamically so
+        # static checking on Linux and macOS does not assume these attributes exist.
+        win_dll = getattr(ctypes, "WinDLL", None)
+        if win_dll is None:
+            raise OSError("Windows Job Objects are only available on Windows")
         self._ctypes = ctypes
-        self._kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        self._get_last_error = getattr(ctypes, "get_last_error", ctypes.get_errno)
+        self._kernel32 = win_dll("kernel32", use_last_error=True)
         self._kernel32.CreateJobObjectW.restype = wintypes.HANDLE
         self._kernel32.SetInformationJobObject.argtypes = [
             wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD
@@ -72,13 +78,13 @@ class _WindowsJob:
         self._kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
         self.handle = self._kernel32.CreateJobObjectW(None, None)
         if not self.handle:
-            raise OSError(ctypes.get_last_error(), "CreateJobObjectW failed")
+            raise OSError(self._get_last_error(), "CreateJobObjectW failed")
         info = ExtendedLimitInformation()
         info.BasicLimitInformation.LimitFlags = 0x00002000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
         if not self._kernel32.SetInformationJobObject(
             self.handle, 9, ctypes.byref(info), ctypes.sizeof(info)
         ):
-            error = ctypes.get_last_error()
+            error = self._get_last_error()
             self.close()
             raise OSError(error, "SetInformationJobObject failed")
 
@@ -231,7 +237,7 @@ def run_process_with_timeout(
     start_new_session = False
     job: _WindowsJob | None = None
     if os.name == "nt":
-        creationflags = subprocess.CREATE_NEW_PROCESS_GROUP
+        creationflags = int(getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x00000200))
         try:
             job = _WindowsJob()
         except (OSError, AttributeError):
