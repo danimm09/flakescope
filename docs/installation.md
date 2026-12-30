@@ -54,7 +54,7 @@ python -m flakescope import reports/run-001.xml --no-store
 
 ```bash
 git clone https://github.com/danimm09/flakescope.git
-cd FlakeScope
+cd flakescope
 python -m venv .venv
 # Activate the virtual environment, then:
 python -m pip install -e ".[dev]"

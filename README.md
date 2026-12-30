@@ -92,7 +92,7 @@ Until the first stable PyPI release, install the current alpha directly from Git
 python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip"
 ```
 
-You can also install with [`pipx`](https://pypa.github.io/pipx/) or [`uv tool`](https://docs.astral.sh/uv/concepts/tools/) for an isolated CLI:
+After the PyPI release, you can also install an isolated CLI with [`pipx`](https://pypa.github.io/pipx/) or [`uv tool`](https://docs.astral.sh/uv/concepts/tools/):
 
 ```bash
 pipx install flakescope

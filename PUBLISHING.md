@@ -89,8 +89,6 @@ Once the release is visible on PyPI:
 ```bash
 python -m pip install flakescope
 flakescope --help
-# Compatibility:
-flakescope --help
 python -m flakescope --help
 ```
 
