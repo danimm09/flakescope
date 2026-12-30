@@ -1,5 +1,8 @@
 # FlakeScope
 
+[![Stars](https://img.shields.io/github/stars/danimm09/flakescope?style=social)](https://github.com/danimm09/flakescope/stargazers)
+[![Forks](https://img.shields.io/github/forks/danimm09/flakescope?style=social)](https://github.com/danimm09/flakescope/network/members)
+
 [![CI Status](https://img.shields.io/github/actions/workflow/status/danimm09/flakescope/ci.yml?label=CI)](https://github.com/danimm09/flakescope/actions/workflows/ci.yml)
 [![Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](CHANGELOG.md)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
