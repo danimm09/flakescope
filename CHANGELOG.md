@@ -4,6 +4,10 @@
 ## [Unreleased]
 
 ### Fixed
+- Preserve virtual-environment interpreter symlink paths during pytest discovery; resolving a venv's Python symlink can otherwise drop its environment and make installed pytest invisible.
+
+
+### Fixed
 - Accept Node.js `node:test` JUnit reports where testcase elements are direct children of the root `testsuites` element, preserving identities and durations.
 - Resolve Windows-only process cleanup APIs dynamically so static type checking remains portable on Linux/macOS.
 - Enforce equality between `pyproject.toml` package metadata and `runvariance.__version__` in CI and the PyPI release workflow.
