@@ -25,7 +25,7 @@ python benchmark/run_benchmark.py
 
 The benchmark calls the same `ExecutionRunner` implementation used by the CLI and writes the normal JSON report for each fixture. It calculates TP/FP/FN/TN only for binary flaky-versus-stable labels. `INCONCLUSIVE`, `ERROR`, missing tests, and unlabelled tests are reported separately instead of being silently counted as true negatives. It also reports Wilson 95% intervals, expected-versus-observed status summaries, normalized per-run overhead using three baseline runs, and a SHA-256 digest of the fixture corpus. The recorded CLI command is a reference; the benchmark invokes the shared `ExecutionRunner` API directly.
 
-Results are written to `benchmark/results/`. Each fixture report is written under its own `runvariance-reports/` folder. These generated files are local artifacts; commit a benchmark result only when the exact corpus revision, environment, and invocation are intentionally being published.
+Results are written to `benchmark/results/`. Each fixture report is written under its own `flakescope-reports/` folder. These generated files are local artifacts; commit a benchmark result only when the exact corpus revision, environment, and invocation are intentionally being published.
 
 ## Interpreting metrics
 

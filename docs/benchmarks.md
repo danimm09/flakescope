@@ -1,6 +1,6 @@
 # Reproducible examples and benchmark discipline
 
-RunVariance includes small projects with known behaviours so changes to the detector can be tested against examples with known ground truth.
+FlakeScope includes small projects with known behaviours so changes to the detector can be tested against examples with known ground truth.
 
 ## Stable project
 
@@ -8,10 +8,10 @@ RunVariance includes small projects with known behaviours so changes to the dete
 
 ## Outcome-flaky project
 
-`examples/flaky-project` uses the RunVariance run index to alternate a test outcome. It is intentionally deterministic and validates the basic mixed-outcome path; it is not intended to represent a natural race condition.
+`examples/flaky-project` uses the FlakeScope run index to alternate a test outcome. It is intentionally deterministic and validates the basic mixed-outcome path; it is not intended to represent a natural race condition.
 
 ```bash
-runvariance run --runs 10 --minimum-runs 5 examples/flaky-project
+flakescope run --runs 10 --minimum-runs 5 examples/flaky-project
 ```
 
 ## Order-dependent project
@@ -19,7 +19,7 @@ runvariance run --runs 10 --minimum-runs 5 examples/flaky-project
 `examples/order-dependent-project` contains two tests that share module-level state. It passes in the default collection order, but one test can fail when the consumer is scheduled first.
 
 ```bash
-runvariance run --runs 10 --minimum-runs 5 --random-order --seed 10 examples/order-dependent-project
+flakescope run --runs 10 --minimum-runs 5 --random-order --seed 10 examples/order-dependent-project
 ```
 
 The fixture is deliberately flawed. It exists to test whether randomized collection order can expose a hidden ordering assumption.
@@ -46,7 +46,7 @@ evidence behind any detection-quality claim:
 - `benchmark/ground_truth.json` — maintainer-reviewed ground-truth labels for
   stable, flaky, order-dependent, timing-sensitive, and externally dependent
   tests.
-- `benchmark/run_benchmark.py` — executable benchmark that runs RunVariance
+- `benchmark/run_benchmark.py` — executable benchmark that runs FlakeScope
   against every corpus project, compares observed classification against ground
   truth, and measures precision, recall, false-positive rate, execution
   overhead, and memory usage.

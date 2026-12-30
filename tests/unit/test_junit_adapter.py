@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from runvariance.adapters.junit_xml import parse_junit_file, resolve_junit_paths
-from runvariance.core.enums import AttemptStatus
-from runvariance.core.exceptions import JUnitImportError
+from flakescope.adapters.junit_xml import parse_junit_file, resolve_junit_paths
+from flakescope.core.enums import AttemptStatus
+from flakescope.core.exceptions import JUnitImportError
 
 
 def test_parse_junit_namespace_failures_skips_and_durations(tmp_path: Path) -> None:
@@ -97,7 +97,7 @@ def test_rejects_utf16_doctype_and_entity_declarations(tmp_path: Path) -> None:
 
 
 def test_rejects_reports_over_size_limit(tmp_path: Path, monkeypatch) -> None:
-    import runvariance.adapters.junit_xml as junit_xml
+    import flakescope.adapters.junit_xml as junit_xml
 
     report = tmp_path / "large.xml"
     report.write_text('<testsuite><testcase name="test" /></testsuite>', encoding="utf-8")
@@ -107,8 +107,8 @@ def test_rejects_reports_over_size_limit(tmp_path: Path, monkeypatch) -> None:
 
 
 def test_junit_retry_markers_are_preserved_as_flaky_evidence(tmp_path: Path) -> None:
-    from runvariance.adapters.junit_xml import parse_junit_file
-    from runvariance.analysis.detector import analyze_attempts
+    from flakescope.adapters.junit_xml import parse_junit_file
+    from flakescope.analysis.detector import analyze_attempts
 
     report = tmp_path / "retry.xml"
     report.write_text(
@@ -126,7 +126,7 @@ def test_junit_retry_markers_are_preserved_as_flaky_evidence(tmp_path: Path) -> 
 
 
 def test_junit_final_failure_remains_failed_with_retry_metadata(tmp_path: Path) -> None:
-    from runvariance.adapters.junit_xml import parse_junit_file
+    from flakescope.adapters.junit_xml import parse_junit_file
 
     report = tmp_path / "retry-final-fail.xml"
     report.write_text(
@@ -167,7 +167,7 @@ def test_streaming_parser_handles_utf16_without_doctype(tmp_path: Path) -> None:
 
 
 def test_junit_import_caps_number_of_resolved_reports(tmp_path: Path, monkeypatch) -> None:
-    import runvariance.adapters.junit_xml as junit_xml
+    import flakescope.adapters.junit_xml as junit_xml
 
     reports = tmp_path / "many"
     reports.mkdir()

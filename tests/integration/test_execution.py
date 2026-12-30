@@ -1,11 +1,11 @@
 from pathlib import Path
 
-from runvariance.execution.runner import ExecutionRunner
+from flakescope.execution.runner import ExecutionRunner
 
 
 def test_runner_detects_deterministic_flaky_case(tmp_path: Path) -> None:
     (tmp_path / "test_flaky.py").write_text(
-        "import os\ndef test_flaky():\n    assert int(os.environ.get('RUNVARIANCE_RUN_INDEX', '1')) % 2 == 0\n",
+        "import os\ndef test_flaky():\n    assert int(os.environ.get('FLAKESCOPE_RUN_INDEX', '1')) % 2 == 0\n",
         encoding="utf-8",
     )
     runner = ExecutionRunner(tmp_path, timeout=30)
@@ -40,7 +40,7 @@ def test_runner_does_not_inherit_parent_coverage_instrumentation(tmp_path: Path,
         "    assert 'COVERAGE_FILE' not in os.environ\n",
         encoding="utf-8",
     )
-    monkeypatch.setenv("COV_CORE_SOURCE", "runvariance")
+    monkeypatch.setenv("COV_CORE_SOURCE", "flakescope")
     monkeypatch.setenv("COV_CORE_DATAFILE", str(tmp_path / ".coverage"))
     monkeypatch.setenv("COVERAGE_PROCESS_START", str(tmp_path / "coverage.ini"))
     monkeypatch.setenv("COVERAGE_FILE", str(tmp_path / ".coverage"))

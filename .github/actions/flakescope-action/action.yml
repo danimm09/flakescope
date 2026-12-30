@@ -112,7 +112,7 @@ runs:
           read -r -a targets <<< "$FLAKESCOPE_TEST_PATHS"
           args+=(-- "${targets[@]}")
         fi
-        python -m runvariance "${args[@]}"
+        python -m flakescope "${args[@]}"
 
     - name: Analyze test reliability (import JUnit XML)
       if: inputs.mode == 'import'
@@ -139,7 +139,7 @@ runs:
         [[ "$FLAKESCOPE_GROUP_BY_PARENT" == "true" ]] && args+=(--group-by-parent)
         [[ "$FLAKESCOPE_FAIL_ON_FLAKY" == "true" ]] && args+=(--fail-on-flaky)
         [[ "$FLAKESCOPE_ALLOW_PARTIAL" == "true" ]] && args+=(--allow-partial)
-        python -m runvariance "${args[@]}"
+        python -m flakescope "${args[@]}"
 
     - name: Upload FlakeScope reports
       if: always()

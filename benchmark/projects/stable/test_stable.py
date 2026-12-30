@@ -3,4 +3,4 @@ def test_addition() -> None:
 
 
 def test_string_normalization() -> None:
-    assert " RunVariance ".strip() == "RunVariance"
+    assert " FlakeScope ".strip() == "FlakeScope"

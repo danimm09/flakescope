@@ -5,7 +5,7 @@ Status: alpha source candidate; not published to GitHub or PyPI.
 
 ## Scope
 
-This update is based on the FlakeScope source archive supplied for this conversation. It preserves the existing package and architecture: the product/CLI is branded **FlakeScope**, while the Python distribution and import namespace remain `runvariance` for backwards compatibility. No remote repository was modified.
+This update is based on the FlakeScope source archive supplied for this conversation. It preserves the existing architecture while standardizing the entire product on **FlakeScope** (`flakescope`) for its Python distribution, import namespace, module entry point and CLI. No remote repository was modified.
 
 ## Main changes
 
@@ -39,7 +39,7 @@ This update is based on the FlakeScope source archive supplied for this conversa
 
 ### CLI, integrations and benchmark
 
-- Preferred command is `flakescope`; `runvariance` and `python -m runvariance` remain compatibility entry points.
+- The only supported command and module entry point are `flakescope` and `python -m flakescope`.
 - `run` and `import` support `--report-dir`; `repeat` keeps `--report-dir` for intermediate JUnit XML and uses `--output-dir` for final reports.
 - The composite GitHub Action installs from its own checked-out action source, passes inputs through environment variables, supports explicit JUnit parent grouping and uploads report artifacts.
 - The synthetic benchmark now calculates TP/FP/FN/TN, precision, recall and false-positive rate with Wilson intervals; inconclusive/error/unmatched labels are excluded from binary counts.

@@ -7,7 +7,7 @@
     "python_version": "3.15.1 (tags/v3.15.1:c37e74c, Oct 21 2026, 06:24:08) [MSC v.1951 64 bit (AMD64)]",
     "pytest_version": "9.2.0",
     "platform": "win32",
-    "runvariance_version": "RunVariance 0.3.0a5"
+    "flakescope_version": "FlakeScope 0.3.0a5"
   },
   "aggregate": {
     "tp": 0,
@@ -25,7 +25,7 @@
       "command": [
         "python",
         "-m",
-        "runvariance",
+        "flakescope",
         "run",
         "--runs",
         "5",
@@ -37,11 +37,11 @@
       "runs": 5,
       "minimum_runs": 3,
       "returncode": -1,
-      "runvariance_wall_seconds": 0.0004,
+      "flakescope_wall_seconds": 0.0004,
       "baseline_pytest_wall_seconds": 0.0007,
       "execution_overhead": 0.5448,
       "peak_rss_kb": null,
-      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-d5f90970fd23.json",
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\FlakeScope\\flakescope-reports\\report-d5f90970fd23.json",
       "expected_summary": {
         "STABLE_PASS": 2,
         "FLAKY": 0,
@@ -79,7 +79,7 @@
       "command": [
         "python",
         "-m",
-        "runvariance",
+        "flakescope",
         "run",
         "--runs",
         "10",
@@ -91,11 +91,11 @@
       "runs": 10,
       "minimum_runs": 5,
       "returncode": -1,
-      "runvariance_wall_seconds": 0.0002,
+      "flakescope_wall_seconds": 0.0002,
       "baseline_pytest_wall_seconds": 0.0012,
       "execution_overhead": 0.1932,
       "peak_rss_kb": null,
-      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-d5f90970fd23.json",
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\FlakeScope\\flakescope-reports\\report-d5f90970fd23.json",
       "expected_summary": {
         "STABLE_PASS": 0,
         "FLAKY": 1,
@@ -127,7 +127,7 @@
       "command": [
         "python",
         "-m",
-        "runvariance",
+        "flakescope",
         "run",
         "--runs",
         "10",
@@ -142,11 +142,11 @@
       "runs": 10,
       "minimum_runs": 5,
       "returncode": -1,
-      "runvariance_wall_seconds": 0.0002,
+      "flakescope_wall_seconds": 0.0002,
       "baseline_pytest_wall_seconds": 0.0014,
       "execution_overhead": 0.1729,
       "peak_rss_kb": null,
-      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-d5f90970fd23.json",
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\FlakeScope\\flakescope-reports\\report-d5f90970fd23.json",
       "expected_summary": {
         "STABLE_PASS": 0,
         "FLAKY": 0,
@@ -184,7 +184,7 @@
       "command": [
         "python",
         "-m",
-        "runvariance",
+        "flakescope",
         "run",
         "--runs",
         "8",
@@ -196,11 +196,11 @@
       "runs": 8,
       "minimum_runs": 4,
       "returncode": -1,
-      "runvariance_wall_seconds": 0.0002,
+      "flakescope_wall_seconds": 0.0002,
       "baseline_pytest_wall_seconds": 0.0015,
       "execution_overhead": 0.1649,
       "peak_rss_kb": null,
-      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-d5f90970fd23.json",
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\FlakeScope\\flakescope-reports\\report-d5f90970fd23.json",
       "expected_summary": {
         "STABLE_PASS": 2,
         "FLAKY": 0,
@@ -238,7 +238,7 @@
       "command": [
         "python",
         "-m",
-        "runvariance",
+        "flakescope",
         "run",
         "--runs",
         "10",
@@ -247,16 +247,16 @@
         "--no-store"
       ],
       "env": {
-        "RUNVARIANCE_EXTERNAL_SERVICE": "0"
+        "FLAKESCOPE_EXTERNAL_SERVICE": "0"
       },
       "runs": 10,
       "minimum_runs": 5,
       "returncode": -1,
-      "runvariance_wall_seconds": 0.0003,
+      "flakescope_wall_seconds": 0.0003,
       "baseline_pytest_wall_seconds": 0.0012,
       "execution_overhead": 0.2898,
       "peak_rss_kb": null,
-      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\RunVariance\\runvariance-reports\\report-d5f90970fd23.json",
+      "report_path": "C:\\Users\\danie\\Desktop\\Repositorios\\FlakeScope\\flakescope-reports\\report-d5f90970fd23.json",
       "expected_summary": {
         "STABLE_PASS": 0,
         "FLAKY": 1,

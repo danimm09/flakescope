@@ -11,11 +11,11 @@ dist/
 .ruff_cache/
 .coverage
 htmlcov/
-.runvariance/
-.runvariance.toml.local
-.runvariance.toml
-.runvariance/history.db
-runvariance-reports/
+.flakescope/
+.flakescope.toml.local
+.flakescope.toml
+.flakescope/history.db
+flakescope-reports/
 .DS_Store
 Thumbs.db
 *.log

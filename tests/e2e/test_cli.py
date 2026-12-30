@@ -1,14 +1,14 @@
 from pathlib import Path
 from typer.testing import CliRunner
 
-from runvariance.cli import app
+from flakescope.cli import app
 
 
 def test_init_cli_creates_config(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.chdir(tmp_path)
     result = CliRunner().invoke(app, ["init"])
     assert result.exit_code == 0, result.output
-    assert (tmp_path / ".runvariance.toml").exists()
+    assert (tmp_path / ".flakescope.toml").exists()
 
 
 def test_version_cli() -> None:
@@ -19,19 +19,19 @@ def test_version_cli() -> None:
 
 def test_doctor_allows_junit_only_environment(tmp_path, monkeypatch) -> None:
     monkeypatch.chdir(tmp_path)
-    from runvariance.core.exceptions import ExecutionError
+    from flakescope.core.exceptions import ExecutionError
 
     def no_pytest(*args, **kwargs):
         raise ExecutionError("pytest unavailable")
 
-    monkeypatch.setattr("runvariance.cli.resolve_pytest_interpreter", no_pytest)
+    monkeypatch.setattr("flakescope.cli.resolve_pytest_interpreter", no_pytest)
     result = CliRunner().invoke(app, ["doctor"])
     assert result.exit_code == 0, result.output
     assert "JUnit XML import remains available" in result.output
 
 
 def test_run_partial_session_fails_closed_unless_allowed(tmp_path, monkeypatch) -> None:
-    from runvariance.core.models import AnalysisSession, RunError
+    from flakescope.core.models import AnalysisSession, RunError
 
     monkeypatch.chdir(tmp_path)
     partial_session = AnalysisSession(
@@ -48,7 +48,7 @@ def test_run_partial_session_fails_closed_unless_allowed(tmp_path, monkeypatch) 
         status="partial",
         run_errors=[RunError(run_index=2, kind="TIMEOUT", message="run timed out")],
     )
-    monkeypatch.setattr("runvariance.cli.execute_analysis", lambda *args, **kwargs: partial_session)
+    monkeypatch.setattr("flakescope.cli.execute_analysis", lambda *args, **kwargs: partial_session)
 
     strict = CliRunner().invoke(app, ["run", "--no-store"])
     accepted = CliRunner().invoke(app, ["run", "--no-store", "--allow-partial"])
@@ -62,12 +62,12 @@ def test_doctor_detects_node_and_go_projects(tmp_path: Path, monkeypatch) -> Non
     monkeypatch.chdir(tmp_path)
     (tmp_path / "package.json").write_text('{"name":"web-app"}', encoding="utf-8")
     (tmp_path / "go.mod").write_text("module example.com/app\n", encoding="utf-8")
-    from runvariance.core.exceptions import ExecutionError
+    from flakescope.core.exceptions import ExecutionError
 
     def no_pytest(*args, **kwargs):
         raise ExecutionError("pytest unavailable")
 
-    monkeypatch.setattr("runvariance.cli.resolve_pytest_interpreter", no_pytest)
+    monkeypatch.setattr("flakescope.cli.resolve_pytest_interpreter", no_pytest)
 
     result = CliRunner().invoke(app, ["doctor"])
 
@@ -92,11 +92,11 @@ def test_import_alias_accepts_junit_file(tmp_path: Path, monkeypatch) -> None:
 
 
 def test_history_prune_previews_then_deletes_and_vacuums(tmp_path: Path, monkeypatch) -> None:
-    from runvariance.core.models import AnalysisSession
-    from runvariance.storage.database import Database
+    from flakescope.core.models import AnalysisSession
+    from flakescope.storage.database import Database
 
     monkeypatch.chdir(tmp_path)
-    config_dir = tmp_path / ".runvariance"
+    config_dir = tmp_path / ".flakescope"
     config_dir.mkdir()
     db_path = config_dir / "history.db"
     with Database(db_path) as database:
@@ -133,7 +133,7 @@ def test_reports_prune_only_targets_generated_reports_and_previews(tmp_path: Pat
     import time
 
     monkeypatch.chdir(tmp_path)
-    reports = tmp_path / "runvariance-reports"
+    reports = tmp_path / "flakescope-reports"
     reports.mkdir()
     generated = reports / "report-012345abcdef.html"
     unrelated = reports / "important.json"
@@ -174,11 +174,11 @@ def test_import_command_respects_report_directory_override(tmp_path: Path, monke
     assert result.exit_code == 0, result.output
     generated = list((tmp_path / "custom-reports").glob("report-*.json"))
     assert len(generated) == 1
-    assert not (tmp_path / "runvariance-reports").exists()
+    assert not (tmp_path / "flakescope-reports").exists()
 
 
 def test_run_command_respects_report_directory_override(tmp_path: Path, monkeypatch) -> None:
-    from runvariance.core.models import AnalysisSession
+    from flakescope.core.models import AnalysisSession
 
     monkeypatch.chdir(tmp_path)
     session = AnalysisSession(
@@ -194,7 +194,7 @@ def test_run_command_respects_report_directory_override(tmp_path: Path, monkeypa
         platform="Linux",
         status="completed",
     )
-    monkeypatch.setattr("runvariance.cli.execute_analysis", lambda *args, **kwargs: session)
+    monkeypatch.setattr("flakescope.cli.execute_analysis", lambda *args, **kwargs: session)
     result = CliRunner().invoke(app, ["run", "--no-store", "--report-dir", "custom-native"])
     assert result.exit_code == 0, result.output
     assert (tmp_path / "custom-native" / "report-123456abcdef.json").is_file()

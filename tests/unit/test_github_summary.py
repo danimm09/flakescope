@@ -1,9 +1,9 @@
 from pathlib import Path
 
-from runvariance.analysis.detector import analyze_attempts
-from runvariance.core.enums import AttemptStatus
-from runvariance.core.models import AnalysisSession, ExecutionAttempt, utc_now
-from runvariance.reporting.github_summary import render_github_summary, write_github_summary
+from flakescope.analysis.detector import analyze_attempts
+from flakescope.core.enums import AttemptStatus
+from flakescope.core.models import AnalysisSession, ExecutionAttempt, utc_now
+from flakescope.reporting.github_summary import render_github_summary, write_github_summary
 
 
 def test_github_summary_prioritizes_observed_flaky_tests_and_escapes_cells(tmp_path: Path) -> None:

@@ -10,7 +10,7 @@ lint:
 	ruff check .
 
 typecheck:
-	mypy src/runvariance
+	mypy src/flakescope
 
 format:
 	ruff format .

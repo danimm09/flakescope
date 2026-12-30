@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" role="img" aria-labelledby="title desc">
-  <title id="title">RunVariance architecture</title>
+  <title id="title">FlakeScope architecture</title>
   <desc id="desc">Pytest execution and JUnit XML import feed normalized observations, analysis, local storage, and reports.</desc>
   <defs>
     <style>

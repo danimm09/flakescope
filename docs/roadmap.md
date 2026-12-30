@@ -1,6 +1,6 @@
 # Public roadmap
 
-RunVariance is in alpha (`0.3.0a7`). The roadmap below shows what has shipped
+FlakeScope is in alpha (`0.3.0a7`). The roadmap below shows what has shipped
 and what is planned. Dates are intentionaly not committed to; progress is
 measured by released versions, resolved issues, and external adoption.
 
@@ -24,7 +24,7 @@ measured by released versions, resolved issues, and external adoption.
 ## Phase 3 — Adoption ✅ (shipped)
 
 - Official GitHub Action: `.github/actions/flakescope-action`
-- PyPI-ready installation: `pip install runvariance`, `pipx`, `uv tool`
+- PyPI-ready installation: `pip install flakescope`, `pipx`, `uv tool`
 - Public demo report (`examples/demo-report.html`)
 - GitHub Actions integration docs updated with the official action
 - Version `0.3.0a7` with publishing checklist
@@ -32,12 +32,12 @@ measured by released versions, resolved issues, and external adoption.
 ## Phase 4 — Differentiation ✅ (shipped)
 
 - Reliability Fingerprints: deterministic clustering of tests sharing failure
-  signatures (`src/runvariance/analysis/fingerprints.py`,
-  `runvariance fingerprints`)
+  signatures (`src/flakescope/analysis/fingerprints.py`,
+  `flakescope fingerprints`)
 - Runtime Regression Intelligence: cross-session duration regression detection
   with environment-equivalence reporting
-  (`src/runvariance/analysis/regressions.py`,
-  `runvariance regressions SESSION_A SESSION_B`)
+  (`src/flakescope/analysis/regressions.py`,
+  `flakescope regressions SESSION_A SESSION_B`)
 - HTML report section for fingerprints
 - Unit tests for fingerprints and regressions
 

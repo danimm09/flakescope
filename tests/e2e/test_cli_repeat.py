@@ -3,15 +3,15 @@ import sys
 
 from typer.testing import CliRunner
 
-from runvariance.cli import app
+from flakescope.cli import app
 
 
 def test_repeat_command_runs_external_runner_and_reports_flakiness(tmp_path: Path, monkeypatch) -> None:
     script = tmp_path / "fake_runner.py"
     script.write_text(
         "import os, pathlib\n"
-        "run = int(os.environ['RUNVARIANCE_RUN_INDEX'])\n"
-        "xml = pathlib.Path(os.environ['RUNVARIANCE_JUNIT_FILE'])\n"
+        "run = int(os.environ['FLAKESCOPE_RUN_INDEX'])\n"
+        "xml = pathlib.Path(os.environ['FLAKESCOPE_JUNIT_FILE'])\n"
         "xml.parent.mkdir(parents=True, exist_ok=True)\n"
         "failure = '<failure message=\\\"flaky\\\">failure</failure>' if run == 2 else ''\n"
         "xml.write_text('<testsuite><testcase classname=\\\"app\\\" name=\\\"test_auth\\\">' + failure + '</testcase></testsuite>', encoding='utf-8')\n"
@@ -54,13 +54,13 @@ def test_repeat_command_separates_junit_and_final_report_directories(tmp_path: P
     import sys
 
     from typer.testing import CliRunner
-    from runvariance.cli import app
+    from flakescope.cli import app
 
     script = tmp_path / "runner.py"
     script.write_text(
         """import os, pathlib
 
-target = pathlib.Path(os.environ['RUNVARIANCE_JUNIT_FILE'])
+target = pathlib.Path(os.environ['FLAKESCOPE_JUNIT_FILE'])
 target.parent.mkdir(parents=True, exist_ok=True)
 target.write_text('<testsuite><testcase classname="sample" name="ok"/></testsuite>', encoding='utf-8')
 """,

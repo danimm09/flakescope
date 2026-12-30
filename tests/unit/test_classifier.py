@@ -1,6 +1,6 @@
-from runvariance.analysis.classifier import classify_failure
-from runvariance.core.enums import AttemptStatus
-from runvariance.core.models import ExecutionAttempt, PhaseResult
+from flakescope.analysis.classifier import classify_failure
+from flakescope.core.enums import AttemptStatus
+from flakescope.core.models import ExecutionAttempt, PhaseResult
 
 
 def test_assertion_category() -> None:

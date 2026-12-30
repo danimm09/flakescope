@@ -1,9 +1,9 @@
 from pathlib import Path
 
-from runvariance.analysis.detector import analyze_attempts
-from runvariance.core.enums import AttemptStatus
-from runvariance.core.models import AnalysisSession, ExecutionAttempt, PhaseResult, utc_now
-from runvariance.storage.database import Database
+from flakescope.analysis.detector import analyze_attempts
+from flakescope.core.enums import AttemptStatus
+from flakescope.core.models import AnalysisSession, ExecutionAttempt, PhaseResult, utc_now
+from flakescope.storage.database import Database
 
 
 def test_session_round_trip(tmp_path: Path) -> None:

@@ -1,10 +1,10 @@
 # CLI reference
 
-Run `runvariance --help` for the installed command list and `<command> --help` for exact options.
+Run `flakescope --help` for the installed command list and `<command> --help` for exact options.
 
 | Command | Purpose |
 |---|---|
-| `init` | Create `.runvariance.toml`. |
+| `init` | Create `.flakescope.toml`. |
 | `doctor` | Check Python, project, configuration, and local write access. pytest is optional for JUnit imports. |
 | `run [TARGET...]` | Repeat pytest in separate processes and analyze outcomes/timings. |
 | `repeat [OPTIONS] -- COMMAND [ARG...]` | Repeat any external command and automatically import compatible JUnit XML. |
@@ -20,7 +20,7 @@ Run `runvariance --help` for the installed command list and `<command> --help` f
 ## `run`
 
 ```bash
-runvariance run [TARGET...] --runs 10 --minimum-runs 5 --timeout 120
+flakescope run [TARGET...] --runs 10 --minimum-runs 5 --timeout 120
 ```
 
 Important options:
@@ -29,8 +29,8 @@ Important options:
 - `--minimum-runs`: valid PASS/FAIL observations required for a classification.
 - `--random-order`: shuffle collected test order per repetition.
 - `--seed`: unsigned 32-bit base seed; implies randomized order.
-- `--source-revision`: commit SHA or source revision to associate with the session; falls back to `GITHUB_SHA` or `RUNVARIANCE_SOURCE_REVISION`.
-- `--python`: explicit Python executable for pytest. By default RunVariance checks `RUNVARIANCE_PYTHON`, then project-local `.venv`, `venv`, and `env`, then the interpreter running RunVariance.
+- `--source-revision`: commit SHA or source revision to associate with the session; falls back to `GITHUB_SHA` or `FLAKESCOPE_SOURCE_REVISION`.
+- `--python`: explicit Python executable for pytest. By default FlakeScope checks `FLAKESCOPE_PYTHON`, then project-local `.venv`, `venv`, and `env`, then the interpreter running FlakeScope.
 - `--no-store`: do not save session history to SQLite.
 - `--fail-on-flaky`: exit with code 1 if any `FLAKY` tests are observed.
 - `--allow-partial`: return success when at least some useful results were captured but one or more repetitions ended with a timeout or execution/collection error. Without this option, a partial session exits with code 3 so CI does not silently pass incomplete analysis.
@@ -38,12 +38,12 @@ Important options:
 ## `import` / `ingest-junit`
 
 ```bash
-python -m runvariance import "reports/run-*.xml" --minimum-runs 5
+python -m flakescope import "reports/run-*.xml" --minimum-runs 5
 ```
 
 - `--minimum-runs`: minimum valid observations for a classification.
 - `--project-name`: report label; defaults to config or current directory.
-- `--source-revision`: source revision shared by the imported reports. `GITHUB_SHA` and `RUNVARIANCE_SOURCE_REVISION` are used as fallbacks.
+- `--source-revision`: source revision shared by the imported reports. `GITHUB_SHA` and `FLAKESCOPE_SOURCE_REVISION` are used as fallbacks.
 - `--group-by-parent`: combine all XML files in each immediate parent directory into one suite run.
 - JUnit `<failure>` maps to `FAILED`; `<error>` maps to `ERROR`; imported total duration is not phase-level timing.
 - `--no-store`: do not persist the session.
@@ -58,7 +58,7 @@ By default, one XML file is one complete suite run. See [JUnit XML ingestion](ju
 - `1`: explicit quality gate triggered (for example `--fail-on-flaky`).
 - `2`: invalid command or configuration.
 - `3`: execution/import was incomplete or no usable result could be produced. `--allow-partial` opts into accepting a partial session when usable data remains.
-- `4`: RunVariance internal/application error.
+- `4`: FlakeScope internal/application error.
 
 ## `triage`
 
@@ -67,10 +67,10 @@ By default, one XML file is one complete suite run. See [JUnit XML ingestion](ju
 ## `repeat`
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- npx jest --ci --reporters=default --reporters=jest-junit
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- npx jest --ci --reporters=default --reporters=jest-junit
 ```
 
-The command after `--` is executed directly (no shell) from the current project directory. A separate folder is created for every repetition below `--report-dir` (default `.runvariance/junit-runs`). Each process receives `RUNVARIANCE_RUN_INDEX`, `RUNVARIANCE_REPORT_DIR`, `RUNVARIANCE_JUNIT_FILE`, `JEST_JUNIT_OUTPUT_DIR`, and `JEST_JUNIT_OUTPUT_NAME`. Use `{run}`, `{run_dir}`, or `{junit_file}` placeholders in command arguments when the runner accepts an output path on its command line. All XML files found within one repetition folder are treated as one complete suite run.
+The command after `--` is executed directly (no shell) from the current project directory. A separate folder is created for every repetition below `--report-dir` (default `.flakescope/junit-runs`). Each process receives `FLAKESCOPE_RUN_INDEX`, `FLAKESCOPE_REPORT_DIR`, `FLAKESCOPE_JUNIT_FILE`, `JEST_JUNIT_OUTPUT_DIR`, and `JEST_JUNIT_OUTPUT_NAME`. Use `{run}`, `{run_dir}`, or `{junit_file}` placeholders in command arguments when the runner accepts an output path on its command line. All XML files found within one repetition folder are treated as one complete suite run.
 
 Options:
 
@@ -83,7 +83,7 @@ Options:
 
 Exit codes `0` and `1` from the external command are treated as normal test outcomes if JUnit reports are present (many runners return `1` when tests fail). Other exit codes, timeouts, missing reports, and invalid XML make the session partial or failed. The command must be non-interactive. To use shell syntax, explicitly invoke a shell (for example `bash -lc` or `powershell -NoProfile -Command`) and consider the platform-specific command differences.
 
-The built-in environment variables are conveniences, not automatic runner plugins. Configure the selected runner to write JUnit XML to `RUNVARIANCE_JUNIT_FILE`, `RUNVARIANCE_REPORT_DIR`, or its own supported environment variable.
+The built-in environment variables are conveniences, not automatic runner plugins. Configure the selected runner to write JUnit XML to `FLAKESCOPE_JUNIT_FILE`, `FLAKESCOPE_REPORT_DIR`, or its own supported environment variable.
 
 
 ## Report output directories

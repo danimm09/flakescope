@@ -1,6 +1,6 @@
-from runvariance.analysis.detector import analyze_attempts, wilson_interval
-from runvariance.core.enums import AttemptStatus, EvidenceLevel, TestStatus
-from runvariance.core.models import ExecutionAttempt, PhaseResult
+from flakescope.analysis.detector import analyze_attempts, wilson_interval
+from flakescope.core.enums import AttemptStatus, EvidenceLevel, TestStatus
+from flakescope.core.models import ExecutionAttempt, PhaseResult
 
 
 def attempt(status: AttemptStatus, run: int) -> ExecutionAttempt:

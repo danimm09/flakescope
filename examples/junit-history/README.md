@@ -12,6 +12,6 @@ The fixture is synthetic and exists to demonstrate grouped JUnit ingestion. It i
 From the repository root, run:
 
 ```bash
-python -m runvariance import examples/junit-history \
+python -m flakescope import examples/junit-history \
   --group-by-parent --minimum-runs 3 --no-store
 ```

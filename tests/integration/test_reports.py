@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from runvariance.analysis.detector import analyze_attempts
-from runvariance.core.enums import AttemptStatus
-from runvariance.core.models import AnalysisSession, ExecutionAttempt, PhaseResult, utc_now
-from runvariance.reporting.html_report import write_html_report
-from runvariance.reporting.json_report import write_json_report
+from flakescope.analysis.detector import analyze_attempts
+from flakescope.core.enums import AttemptStatus
+from flakescope.core.models import AnalysisSession, ExecutionAttempt, PhaseResult, utc_now
+from flakescope.reporting.html_report import write_html_report
+from flakescope.reporting.json_report import write_json_report
 
 
 def test_reports_are_generated_and_html_escapes_test_names(tmp_path: Path) -> None:

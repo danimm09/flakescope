@@ -1,8 +1,8 @@
-from runvariance.analysis.patterns import summarize_failure_patterns
-from runvariance.analysis.recommendations import recommendations_for
-from runvariance.analysis.detector import analyze_attempts
-from runvariance.core.enums import AttemptStatus
-from runvariance.core.models import ExecutionAttempt, PhaseResult
+from flakescope.analysis.patterns import summarize_failure_patterns
+from flakescope.analysis.recommendations import recommendations_for
+from flakescope.analysis.detector import analyze_attempts
+from flakescope.core.enums import AttemptStatus
+from flakescope.core.models import ExecutionAttempt, PhaseResult
 
 
 def test_failure_patterns_group_assertion_failures() -> None:
@@ -30,7 +30,7 @@ def test_flaky_recommendations_include_isolation_and_state_checks() -> None:
 
 
 def test_triage_prioritizes_high_runtime_variability_without_calling_it_flaky() -> None:
-    from runvariance.analysis.prioritization import prioritize_triage_rows
+    from flakescope.analysis.prioritization import prioritize_triage_rows
 
     rows = [
         {"nodeid": "stable-fast", "status": "STABLE_PASS", "duration_cv": 0.1},
@@ -43,7 +43,7 @@ def test_triage_prioritizes_high_runtime_variability_without_calling_it_flaky() 
 
 def test_triage_threshold_can_be_lowered_and_validated() -> None:
     import pytest
-    from runvariance.analysis.prioritization import prioritize_triage_rows
+    from flakescope.analysis.prioritization import prioritize_triage_rows
 
     rows = [{"nodeid": "variable", "status": "STABLE_PASS", "duration_cv": 0.2}]
     assert [row["nodeid"] for row in prioritize_triage_rows(rows, min_duration_cv=0.1)] == ["variable"]

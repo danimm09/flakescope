@@ -25,10 +25,10 @@ RESULTS_DIR = ROOT / "benchmark" / "results"
 # install; the project package itself still uses the same source tree.
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
-from runvariance import __version__  # noqa: E402
-from runvariance.execution.process import run_process_with_timeout  # noqa: E402
-from runvariance.execution.runner import ExecutionRunner  # noqa: E402
-from runvariance.reporting.json_report import write_json_report  # noqa: E402
+from flakescope import __version__  # noqa: E402
+from flakescope.execution.process import run_process_with_timeout  # noqa: E402
+from flakescope.execution.runner import ExecutionRunner  # noqa: E402
+from flakescope.reporting.json_report import write_json_report  # noqa: E402
 from benchmark.evaluation import evaluate_binary_labels  # noqa: E402
 
 
@@ -102,7 +102,7 @@ def _baseline_seconds(project_dir: Path, runs: int, env: dict[str, str]) -> tupl
     errors: list[str] = []
     for index in range(1, runs + 1):
         run_env = dict(env)
-        run_env["RUNVARIANCE_RUN_INDEX"] = str(index)
+        run_env["FLAKESCOPE_RUN_INDEX"] = str(index)
         code, elapsed, output, timed_out = _run_command(command, cwd=project_dir, env=run_env)
         total += elapsed
         if timed_out or code not in {0, 1}:
@@ -114,7 +114,7 @@ def _evaluate_project(name: str, spec: dict[str, Any]) -> dict[str, Any]:
     project_dir = ROOT / "benchmark" / spec["directory"]
     runs = int(spec["runs"])
     minimum_runs = int(spec.get("minimum_runs", 2))
-    report_dir = project_dir / "runvariance-reports"
+    report_dir = project_dir / "flakescope-reports"
     report_dir.mkdir(exist_ok=True)
     for old in report_dir.glob("report-*.json"):
         old.unlink()
@@ -185,15 +185,15 @@ def _evaluate_project(name: str, spec: dict[str, Any]) -> dict[str, Any]:
             "name": name,
             "project_directory": str(spec["directory"]),
             "reference_cli_command": list(spec["command"]),
-            "runner_entrypoint": spec.get("runner_entrypoint", "runvariance.execution.runner.ExecutionRunner.run"),
+            "runner_entrypoint": spec.get("runner_entrypoint", "flakescope.execution.runner.ExecutionRunner.run"),
             "runs": runs,
             "minimum_runs": minimum_runs,
             "returncode": returncode,
             "timed_out": bool(session.run_errors and any(error.kind == "TIMEOUT" for error in session.run_errors)),
-            "runvariance_wall_seconds": round(runner_seconds, 4),
+            "flakescope_wall_seconds": round(runner_seconds, 4),
             "baseline_wall_seconds": round(baseline_seconds, 4),
             "baseline_runs": baseline_runs,
-            "runvariance_seconds_per_run": round(runner_per_run, 4) if runner_per_run is not None else None,
+            "flakescope_seconds_per_run": round(runner_per_run, 4) if runner_per_run is not None else None,
             "baseline_seconds_per_run": round(baseline_per_run, 4) if baseline_per_run is not None else None,
             "execution_overhead": round(overhead, 4) if overhead is not None else None,
             "expected_summary": expected_summary,
@@ -258,7 +258,7 @@ def main() -> int:
             "pytest_version": __import__("pytest").__version__,
             "platform": platform.platform(),
             "machine": platform.machine(),
-            "runvariance_version": __version__,
+            "flakescope_version": __version__,
         },
         "metrics_note": "Synthetic regression corpus only; not a real-world accuracy estimate. The benchmark calls the same ExecutionRunner API used by the CLI, records the equivalent CLI command as a reference, and writes JSON reports directly. Wilson intervals are included because sample sizes are small; timing overhead is descriptive and host-noise sensitive.",
         "aggregate": aggregate,

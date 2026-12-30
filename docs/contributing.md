@@ -3,7 +3,7 @@
 1. Open an issue describing the problem or proposed change.
 2. Create a focused branch.
 3. Add or update tests.
-4. Run `python -m pytest --cov=runvariance --cov-fail-under=80`, `ruff check .`, and `mypy`.
+4. Run `python -m pytest --cov=flakescope --cov-fail-under=80`, `ruff check .`, and `mypy`.
 5. Update documentation for user-visible changes.
 6. Open a pull request with motivation, implementation notes, and test evidence.
 

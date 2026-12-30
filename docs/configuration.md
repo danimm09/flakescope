@@ -1,6 +1,6 @@
 # Configuration
 
-Create `.runvariance.toml` in the root of your Python project with `runvariance init`.
+Create `.flakescope.toml` in the root of your Python project with `flakescope init`.
 
 ```toml
 [project]
@@ -18,11 +18,11 @@ minimum_runs = 5
 
 [report]
 formats = ["terminal", "html", "json"]
-output_dir = "runvariance-reports"
+output_dir = "flakescope-reports"
 
 [storage]
 enabled = true
-database = ".runvariance/history.db"
+database = ".flakescope/history.db"
 
 [pytest]
 test_paths = []

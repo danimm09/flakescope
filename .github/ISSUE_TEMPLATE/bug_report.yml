@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible defect in RunVariance.
+description: Report a reproducible defect in FlakeScope.
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -25,9 +25,9 @@ body:
     validations:
       required: true
   - type: input
-    id: runvariance-version
+    id: flakescope-version
     attributes:
-      label: RunVariance version
+      label: FlakeScope version
       placeholder: 0.3.0a4
     validations:
       required: true

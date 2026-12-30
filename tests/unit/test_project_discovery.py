@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from runvariance.project_discovery import detect_project_ecosystems
+from flakescope.project_discovery import detect_project_ecosystems
 
 
 def test_detects_multiple_ecosystems_in_a_monorepo(tmp_path: Path) -> None:

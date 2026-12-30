@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from runvariance.config import RunVarianceConfig, load_config, write_default_config
-from runvariance.core.exceptions import ConfigurationError
+from flakescope.config import FlakeScopeConfig, load_config, write_default_config
+from flakescope.core.exceptions import ConfigurationError
 
 
 def test_defaults_load_without_file(tmp_path: Path) -> None:
@@ -27,12 +27,12 @@ def test_init_refuses_overwrite(tmp_path: Path) -> None:
 
 def test_unknown_keys_are_rejected() -> None:
     with pytest.raises(ValidationError):
-        RunVarianceConfig.model_validate({"execution": {"mystery": True}})
+        FlakeScopeConfig.model_validate({"execution": {"mystery": True}})
 
 
 def test_invalid_report_format_is_rejected() -> None:
     with pytest.raises(ValidationError):
-        RunVarianceConfig.model_validate({"report": {"formats": ["pdf"]}})
+        FlakeScopeConfig.model_validate({"report": {"formats": ["pdf"]}})
 
 
 def test_random_order_settings_are_configurable(tmp_path: Path) -> None:
@@ -48,4 +48,4 @@ def test_random_order_settings_are_configurable(tmp_path: Path) -> None:
 
 def test_seed_must_fit_unsigned_32_bit_range() -> None:
     with pytest.raises(ValidationError):
-        RunVarianceConfig.model_validate({"execution": {"seed": 2**32}})
+        FlakeScopeConfig.model_validate({"execution": {"seed": 2**32}})

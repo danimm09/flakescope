@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from runvariance.analysis.regressions import RegressionReport, compare_sessions
-from runvariance.core.enums import AttemptStatus, EvidenceLevel, TestStatus
-from runvariance.core.models import (
+from flakescope.analysis.regressions import RegressionReport, compare_sessions
+from flakescope.core.enums import AttemptStatus, EvidenceLevel, TestStatus
+from flakescope.core.models import (
     AnalysisSession,
     ExecutionAttempt,
     PhaseResult,

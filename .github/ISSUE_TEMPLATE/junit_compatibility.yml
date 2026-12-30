@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Help us expand RunVariance's JUnit compatibility matrix. Please attach a
+        Help us expand FlakeScope's JUnit compatibility matrix. Please attach a
         sanitized sample of the JUnit XML your runner produces. Never include
         secrets, personal data, or proprietary test output.
   - type: input
@@ -50,7 +50,7 @@ body:
     id: observed-behavior
     attributes:
       label: Observed behavior
-      description: What happened when you imported this report with `runvariance import`? Any errors or misclassifications?
+      description: What happened when you imported this report with `flakescope import`? Any errors or misclassifications?
     validations:
       required: true
   - type: textarea

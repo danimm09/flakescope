@@ -30,7 +30,7 @@ jobs:
           source-revision: ${{ github.sha }}
           fail-on-flaky: false
           allow-partial: false
-          report-dir: runvariance-reports
+          report-dir: flakescope-reports
 
   # For non-Python projects (JUnit XML from any runner):
   # reliability-junit:

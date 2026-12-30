@@ -14,8 +14,8 @@ TARGETS = (
     ".ruff_cache",
     "htmlcov",
     ".coverage",
-    "runvariance-reports",
-    ".runvariance",
+    "flakescope-reports",
+    ".flakescope",
 )
 
 for name in TARGETS:
@@ -29,4 +29,4 @@ for path in ROOT.glob("*.egg-info"):
     if path.is_dir():
         shutil.rmtree(path, ignore_errors=True)
 
-print("RunVariance build and test artifacts removed.")
+print("FlakeScope build and test artifacts removed.")

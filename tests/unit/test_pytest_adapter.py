@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from runvariance.adapters.pytest.adapter import PytestAdapter
-from runvariance.core.enums import AttemptStatus
+from flakescope.adapters.pytest.adapter import PytestAdapter
+from flakescope.core.enums import AttemptStatus
 
 
 def test_parse_events_groups_phases(tmp_path: Path) -> None:
@@ -23,7 +23,7 @@ def test_parse_events_groups_phases(tmp_path: Path) -> None:
 def test_parse_events_skips_corrupt_lines_and_keeps_following_events(tmp_path: Path) -> None:
     import json
 
-    from runvariance.adapters.pytest.adapter import PytestAdapter
+    from flakescope.adapters.pytest.adapter import PytestAdapter
 
     event_file = tmp_path / "events.jsonl"
     records = [
@@ -45,7 +45,7 @@ def test_parse_events_skips_corrupt_lines_and_keeps_following_events(tmp_path: P
 def test_parse_events_sanitizes_non_finite_durations_and_untrusted_error_values(tmp_path: Path) -> None:
     import json
 
-    from runvariance.adapters.pytest.adapter import PytestAdapter
+    from flakescope.adapters.pytest.adapter import PytestAdapter
 
     event_file = tmp_path / "events.jsonl"
     event_file.write_text(

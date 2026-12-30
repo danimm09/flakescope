@@ -3,7 +3,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from runvariance.execution.process import run_process_with_timeout
+from flakescope.execution.process import run_process_with_timeout
 
 
 def test_run_process_completes_normally_and_captures_output(tmp_path: Path) -> None:

@@ -19,4 +19,4 @@ jobs:
       - name: Sync locked development environment
         run: uv sync --locked --extra dev
       - run: uv run ruff check .
-      - run: uv run mypy src/runvariance
+      - run: uv run mypy src/flakescope

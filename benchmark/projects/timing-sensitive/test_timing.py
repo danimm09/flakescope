@@ -5,7 +5,7 @@ import time
 
 
 def _run_index() -> int:
-    return int(os.environ.get("RUNVARIANCE_RUN_INDEX", "1"))
+    return int(os.environ.get("FLAKESCOPE_RUN_INDEX", "1"))
 
 
 def test_fast_path() -> None:

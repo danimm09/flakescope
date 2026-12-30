@@ -1,6 +1,6 @@
 # GitHub Actions integration
 
-FlakeScope can write a concise Markdown summary to `GITHUB_STEP_SUMMARY` and generate self-contained HTML and JSON reports. By default, the reports are written under `runvariance-reports/`; the `--report-dir` option can override the destination for native pytest and JUnit-import workflows.
+FlakeScope can write a concise Markdown summary to `GITHUB_STEP_SUMMARY` and generate self-contained HTML and JSON reports. By default, the reports are written under `flakescope-reports/`; the `--report-dir` option can override the destination for native pytest and JUnit-import workflows.
 
 ## Official composite action (recommended)
 
@@ -71,7 +71,7 @@ After the package is published to PyPI, install the distribution and run it dire
 - uses: actions/setup-python@v7
   with:
     python-version: "3.12"
-- run: python -m pip install pytest runvariance
+- run: python -m pip install pytest flakescope
 - name: Profile test reliability
   run: >-
     flakescope run --runs 10 --minimum-runs 5

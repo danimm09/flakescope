@@ -12,7 +12,7 @@
 
 ## Test Reliability & Runtime Intelligence
 
-> **Brand, package name & CLI.** The product is **FlakeScope**. The Python distribution and import namespace remain **`runvariance`** for compatibility; the preferred CLI command is **`flakescope`**, while `runvariance` and `python -m runvariance` remain supported aliases. After the first PyPI publication, install with `python -m pip install runvariance`; until then, use the GitHub alpha installation instructions in [Quick start](#quick-start).
+> **Brand, package name & CLI.** The product is **FlakeScope**. The Python distribution and import namespace remain **`flakescope`** for compatibility; the preferred CLI command is **`flakescope`**, while `flakescope` and `python -m flakescope` remain supported aliases. After the first PyPI publication, install with `python -m pip install flakescope`; until then, use the GitHub alpha installation instructions in [Quick start](#quick-start).
 
 **FlakeScope** is a local-first, open-source tool for analyzing test outcome reliability and runtime variability across repeated test-suite executions. It helps developers and QA/engineering teams identify inconsistent results, missing tests, unstable durations, and failure patterns using evidence they can inspect.
 
@@ -83,7 +83,7 @@ You need [Python 3.11+](https://www.python.org/downloads/) and access to the pro
 Once published to PyPI, install the latest release:
 
 ```bash
-python -m pip install runvariance
+python -m pip install flakescope
 ```
 
 Until the first stable PyPI release, install the current alpha directly from GitHub:
@@ -95,9 +95,9 @@ python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads
 You can also install with [`pipx`](https://pypa.github.io/pipx/) or [`uv tool`](https://docs.astral.sh/uv/concepts/tools/) for an isolated CLI:
 
 ```bash
-pipx install runvariance
+pipx install flakescope
 # or
-uv tool install runvariance
+uv tool install flakescope
 ```
 
 ## Public demo
@@ -116,7 +116,7 @@ If you prefer the `flakescope run` command to use the same interpreter as the CL
 
 ```bash
 cd path/to/your-project
-python -m runvariance doctor
+python -m flakescope doctor
 ```
 
 `doctor` checks the Python environment, writable project storage, detects common ecosystem markers, and explains whether the native pytest runner or JUnit XML import is the suitable route.
@@ -132,43 +132,43 @@ python -m pip install pytest
 Run ten repetitions:
 
 ```bash
-python -m runvariance run --runs 10 --minimum-runs 5
+python -m flakescope run --runs 10 --minimum-runs 5
 ```
 
-The `flakescope` executable is the preferred CLI. The legacy `runvariance` executable and `python -m runvariance` module entry point remain available for compatibility and PATH-independent use.
+The only supported CLI executable is `flakescope`; use `python -m flakescope` when you need a PATH-independent module invocation.
 
 ### 3B. Analyze another language or test runner
 
 Configure your runner to emit JUnit XML for each complete suite run, then import those files:
 
 ```bash
-python -m runvariance import "artifacts/junit/run-*.xml" --minimum-runs 5
+python -m flakescope import "artifacts/junit/run-*.xml" --minimum-runs 5
 ```
 
 Or let FlakeScope repeat the external runner and collect one JUnit report set per run. For example, once Jest is configured with `jest-junit`:
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- npx jest --ci --reporters=default --reporters=jest-junit
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- npx jest --ci --reporters=default --reporters=jest-junit
 ```
 
-FlakeScope automatically sets `JEST_JUNIT_OUTPUT_DIR` and `JEST_JUNIT_OUTPUT_NAME` for each repetition. It also exposes `RUNVARIANCE_REPORT_DIR`, `RUNVARIANCE_JUNIT_FILE`, and `RUNVARIANCE_RUN_INDEX` for other runners.
+FlakeScope automatically sets `JEST_JUNIT_OUTPUT_DIR` and `JEST_JUNIT_OUTPUT_NAME` for each repetition. It also exposes `FLAKESCOPE_REPORT_DIR`, `FLAKESCOPE_JUNIT_FILE`, and `FLAKESCOPE_RUN_INDEX` for other runners.
 
 Each imported XML file is treated as one suite report. If a single run produces multiple XML files (for example one per test class or shard), the `repeat` command groups all reports created in that run automatically. For existing reports, put all files from each suite run in a dedicated directory and add `--group-by-parent`:
 
 ```bash
-python -m runvariance import artifacts/junit --group-by-parent --minimum-runs 5
+python -m flakescope import artifacts/junit --group-by-parent --minimum-runs 5
 ```
 
 See [language and runner examples](#language-and-runner-examples) and the [JUnit ingestion guide](docs/junit-ingestion.md).
 
 ### 4. Open the report
 
-By default, FlakeScope writes a self-contained HTML report and a JSON report to `runvariance-reports/`, and saves local history in `.runvariance/history.db`. Use `flakescope history-prune` and `flakescope reports-prune` to preview old history and generated artifacts. Both commands are read-only by default; deletion requires the explicit `--execute` flag. Add `--vacuum` to `history-prune --execute` only when you also want SQLite to compact the database file (a potentially slower, locking operation).
+By default, FlakeScope writes a self-contained HTML report and a JSON report to `flakescope-reports/`, and saves local history in `.flakescope/history.db`. Use `flakescope history-prune` and `flakescope reports-prune` to preview old history and generated artifacts. Both commands are read-only by default; deletion requires the explicit `--execute` flag. Add `--vacuum` to `history-prune --execute` only when you also want SQLite to compact the database file (a potentially slower, locking operation).
 
 ```bash
-python -m runvariance history
-python -m runvariance triage
-python -m runvariance report --format html
+python -m flakescope history
+python -m flakescope triage
+python -m flakescope report --format html
 ```
 
 Open the generated `report-<session-id>.html` file in any modern browser. No web server or internet connection is required.
@@ -198,8 +198,8 @@ The package itself is platform-independent Python. The commands below create an 
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip" pytest
-.\.venv\Scripts\python.exe -m runvariance doctor
-.\.venv\Scripts\python.exe -m runvariance run --runs 10 --minimum-runs 5
+.\.venv\Scripts\python.exe -m flakescope doctor
+.\.venv\Scripts\python.exe -m flakescope run --runs 10 --minimum-runs 5
 ```
 
 Activation is optional. Calling `.venv\Scripts\python.exe` directly also works and avoids PowerShell execution-policy issues.
@@ -211,8 +211,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip" pytest
-python -m runvariance doctor
-python -m runvariance run --runs 10 --minimum-runs 5
+python -m flakescope doctor
+python -m flakescope run --runs 10 --minimum-runs 5
 ```
 
 ### Linux (bash/zsh)
@@ -222,8 +222,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install "https://github.com/danimm09/flakescope/archive/refs/heads/main.zip" pytest
-python -m runvariance doctor
-python -m runvariance run --runs 10 --minimum-runs 5
+python -m flakescope doctor
+python -m flakescope run --runs 10 --minimum-runs 5
 ```
 
 On Debian/Ubuntu, the `venv` support package may need to be installed by your system package manager if Python reports that `ensurepip` is unavailable. Use your distribution's documented Python installation method.
@@ -245,21 +245,21 @@ uv run python -m pytest
 
 | Command | What it does |
 |---|---|
-| `python -m runvariance doctor` | Detects the project and checks the environment |
-| `python -m runvariance init` | Creates `.runvariance.toml` with starter settings |
-| `python -m runvariance run` | Repeats pytest and analyzes outcomes and timings |
+| `python -m flakescope doctor` | Detects the project and checks the environment |
+| `python -m flakescope init` | Creates `.flakescope.toml` with starter settings |
+| `python -m flakescope run` | Repeats pytest and analyzes outcomes and timings |
 | `flakescope repeat -- COMMAND ...` | Repeats any external test command and imports JUnit XML output |
-| `python -m runvariance import REPORTS...` | Imports compatible JUnit XML from any runner |
-| `python -m runvariance history` | Lists previously stored analysis sessions |
-| `python -m runvariance history-prune` | Previews old sessions eligible for cleanup |
-| `python -m runvariance reports-prune` | Previews old generated HTML/JSON reports eligible for cleanup |
-| `python -m runvariance analyze` | Summarizes the latest session |
-| `python -m runvariance triage` | Prioritizes tests that need investigation |
-| `python -m runvariance report` | Exports the latest session as HTML or JSON |
-| `python -m runvariance compare ID_A ID_B` | Compares two sessions |
-| `python -m runvariance regressions ID_A ID_B --output-json report.json` | Compares median/p95/CV runtime and exports JSON |
-| `python -m runvariance config-show` | Displays effective configuration |
-| `python -m runvariance --help` | Shows command help |
+| `python -m flakescope import REPORTS...` | Imports compatible JUnit XML from any runner |
+| `python -m flakescope history` | Lists previously stored analysis sessions |
+| `python -m flakescope history-prune` | Previews old sessions eligible for cleanup |
+| `python -m flakescope reports-prune` | Previews old generated HTML/JSON reports eligible for cleanup |
+| `python -m flakescope analyze` | Summarizes the latest session |
+| `python -m flakescope triage` | Prioritizes tests that need investigation |
+| `python -m flakescope report` | Exports the latest session as HTML or JSON |
+| `python -m flakescope compare ID_A ID_B` | Compares two sessions |
+| `python -m flakescope regressions ID_A ID_B --output-json report.json` | Compares median/p95/CV runtime and exports JSON |
+| `python -m flakescope config-show` | Displays effective configuration |
+| `python -m flakescope --help` | Shows command help |
 
 Full details: [CLI reference](docs/cli-reference.md).
 
@@ -273,34 +273,34 @@ These examples show how to generate input reports. They do not make FlakeScope r
 
 | Environment variable | Purpose |
 |---|---|
-| `RUNVARIANCE_RUN_INDEX` | One-based repetition index. |
-| `RUNVARIANCE_REPORT_DIR` | Unique directory for this repetition. |
-| `RUNVARIANCE_JUNIT_FILE` | Suggested path for a single JUnit XML report (`results.xml`). |
+| `FLAKESCOPE_RUN_INDEX` | One-based repetition index. |
+| `FLAKESCOPE_REPORT_DIR` | Unique directory for this repetition. |
+| `FLAKESCOPE_JUNIT_FILE` | Suggested path for a single JUnit XML report (`results.xml`). |
 | `JEST_JUNIT_OUTPUT_DIR` | Convenience output directory for `jest-junit`. |
 | `JEST_JUNIT_OUTPUT_NAME` | `results.xml`, used with `jest-junit`. |
 
 Command arguments may contain `{run}`, `{run_dir}`, and `{junit_file}` placeholders. Exit codes `0` and `1` are accepted by default when reports exist; use `--accept-exit-code CODE` for additional runner-specific test-failure codes. On Windows, many JavaScript package managers expose `npx`/`pnpm` as `.cmd` launchers. Because FlakeScope deliberately does not invoke a shell, call those through `cmd /c` in PowerShell:
 
 ```powershell
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- cmd /c npx jest --ci --reporters=default --reporters=jest-junit
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- cmd /c npx jest --ci --reporters=default --reporters=jest-junit
 ```
 
 On macOS/Linux, call the executable directly:
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- npx jest --ci --reporters=default --reporters=jest-junit
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- npx jest --ci --reporters=default --reporters=jest-junit
 ```
 
 For example, the Go `gotestsum` reporter accepts an output filename directly:
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- gotestsum --junitfile {junit_file} -- ./...
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- gotestsum --junitfile {junit_file} -- ./...
 ```
 
-For a Playwright config, point its built-in JUnit reporter at `process.env.RUNVARIANCE_JUNIT_FILE`. For any other runner, configure its report destination using the environment variables or placeholders above. The command must be non-interactive; FlakeScope does not use a shell, so shell pipes, redirects, and `&&` must be handled by an explicit shell command if needed. Use `--report-dir` for per-run JUnit XML and `--output-dir` for the final HTML/JSON reports; these destinations are intentionally separate. If a runner returns a non-zero code other than `1` for a test failure, add its code with `--accept-exit-code CODE` so the JUnit results can still be analyzed.
+For a Playwright config, point its built-in JUnit reporter at `process.env.FLAKESCOPE_JUNIT_FILE`. For any other runner, configure its report destination using the environment variables or placeholders above. The command must be non-interactive; FlakeScope does not use a shell, so shell pipes, redirects, and `&&` must be handled by an explicit shell command if needed. Use `--report-dir` for per-run JUnit XML and `--output-dir` for the final HTML/JSON reports; these destinations are intentionally separate. If a runner returns a non-zero code other than `1` for a test failure, add its code with `--accept-exit-code CODE` so the JUnit results can still be analyzed.
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- npx playwright test
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- npx playwright test
 ```
 
 ### JavaScript / TypeScript — Jest
@@ -316,27 +316,27 @@ module.exports = {
 Run the suite through `repeat`. FlakeScope supplies `JEST_JUNIT_OUTPUT_DIR` and `JEST_JUNIT_OUTPUT_NAME` automatically for each repetition:
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- npx jest --ci --reporters=default --reporters=jest-junit
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- npx jest --ci --reporters=default --reporters=jest-junit
 ```
 
 See the [jest-junit configuration reference](https://github.com/jest-community/jest-junit#configuration).
 
 ### JavaScript / TypeScript — Playwright
 
-Playwright Test includes a JUnit reporter. Point it at `RUNVARIANCE_JUNIT_FILE` in `playwright.config.ts`:
+Playwright Test includes a JUnit reporter. Point it at `FLAKESCOPE_JUNIT_FILE` in `playwright.config.ts`:
 
 ```typescript
 import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
-  reporter: [["junit", { outputFile: process.env.RUNVARIANCE_JUNIT_FILE ?? "results.xml" }]],
+  reporter: [["junit", { outputFile: process.env.FLAKESCOPE_JUNIT_FILE ?? "results.xml" }]],
 });
 ```
 
 Then run:
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- npx playwright test
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- npx playwright test
 ```
 
 See [Playwright reporters](https://playwright.dev/docs/test-reporters).
@@ -350,7 +350,7 @@ Maven Surefire writes XML reports under `target/surefire-reports/` by default. C
   <groupId>org.apache.maven.plugins</groupId>
   <artifactId>maven-surefire-plugin</artifactId>
   <configuration>
-    <reportsDirectory>${env.RUNVARIANCE_REPORT_DIR}</reportsDirectory>
+    <reportsDirectory>${env.FLAKESCOPE_REPORT_DIR}</reportsDirectory>
   </configuration>
 </plugin>
 ```
@@ -358,7 +358,7 @@ Maven Surefire writes XML reports under `target/surefire-reports/` by default. C
 Then run:
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- mvn test
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- mvn test
 ```
 
 See [Maven Surefire reports](https://maven.apache.org/surefire/maven-surefire-plugin/).
@@ -373,7 +373,7 @@ import org.gradle.api.tasks.testing.Test
 tasks.withType<Test>().configureEach {
     reports.junitXml.outputLocation.set(
         layout.dir(provider {
-            file(System.getenv("RUNVARIANCE_REPORT_DIR") ?: "$buildDir/test-results/$name")
+            file(System.getenv("FLAKESCOPE_REPORT_DIR") ?: "$buildDir/test-results/$name")
         })
     )
 }
@@ -382,7 +382,7 @@ tasks.withType<Test>().configureEach {
 Then run:
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- ./gradlew test
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- ./gradlew test
 ```
 
 See [Gradle test reporting](https://docs.gradle.org/current/userguide/java_testing.html).
@@ -392,7 +392,7 @@ See [Gradle test reporting](https://docs.gradle.org/current/userguide/java_testi
 Install gotestsum using its [official instructions](https://github.com/gotestyourself/gotestsum), then let FlakeScope supply a unique filename each time:
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- gotestsum --junitfile {junit_file} -- ./...
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- gotestsum --junitfile {junit_file} -- ./...
 ```
 
 ### Rust — cargo-nextest
@@ -413,7 +413,7 @@ See [cargo-nextest JUnit support](https://www.nexte.st/docs/machine-readable/jun
 The native `run` command provides richer pytest phase information. If you prefer to use the generic wrapper, pytest can also export JUnit XML:
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- python -m pytest --junit-xml={junit_file}
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- python -m pytest --junit-xml={junit_file}
 ```
 
 See [pytest JUnit XML output](https://docs.pytest.org/en/stable/how-to/output.html#creating-junitxml-format-files).
@@ -423,7 +423,7 @@ See [pytest JUnit XML output](https://docs.pytest.org/en/stable/how-to/output.ht
 PHPUnit can write JUnit XML directly:
 
 ```bash
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- vendor/bin/phpunit --log-junit {junit_file}
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- vendor/bin/phpunit --log-junit {junit_file}
 ```
 
 ### Ruby — RSpec
@@ -432,7 +432,7 @@ Add the `rspec_junit_formatter` gem to your bundle, then use the `{junit_file}` 
 
 ```bash
 bundle add rspec_junit_formatter
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- bundle exec rspec --format RSpecJunitFormatter --out {junit_file}
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- bundle exec rspec --format RSpecJunitFormatter --out {junit_file}
 ```
 
 ### .NET — dotnet test
@@ -441,7 +441,7 @@ Add the `JunitXml.TestLogger` NuGet package to the test project, then pass the o
 
 ```powershell
 dotnet add package JunitXml.TestLogger
-python -m runvariance repeat --runs 10 --minimum-runs 5 -- dotnet test --logger:"junit;LogFilePath={junit_file}"
+python -m flakescope repeat --runs 10 --minimum-runs 5 -- dotnet test --logger:"junit;LogFilePath={junit_file}"
 ```
 
 In PowerShell, quote the placeholder if the command parser requires it.
@@ -455,7 +455,7 @@ Test frameworks such as GoogleTest and Catch2 can emit XML, but their default XM
 If your test runner can export a compatible `<testsuite>` or `<testsuites>` XML document, try importing it:
 
 ```bash
-python -m runvariance import path/to/report.xml --no-store
+python -m flakescope import path/to/report.xml --no-store
 ```
 
 If parsing fails or identities/outcomes are mapped incorrectly, open an issue and attach a sanitized minimal report. Do not upload reports containing credentials, personal data, proprietary test output, or other sensitive values.
@@ -483,7 +483,7 @@ FlakeScope calculates descriptive statistics from observed durations, including 
 ### Randomized test order
 
 ```bash
-python -m runvariance run --runs 20 --minimum-runs 10 --random-order --seed 42017
+python -m flakescope run --runs 20 --minimum-runs 10 --random-order --seed 42017
 ```
 
 Randomized order is opt-in. The session records a base seed and the seed used by each repetition. Replaying a seed requires the same collected test set and compatible pytest/plugin behavior. A failure under randomized order is evidence of order sensitivity, not proof of a specific dependency.
@@ -493,7 +493,7 @@ Randomized order is opt-in. The session records a base seed and the seed used by
 Start with report-only use. After reviewing your suite's baseline and false positives, explicitly opt in to:
 
 ```bash
-python -m runvariance run --runs 10 --minimum-runs 5 --fail-on-flaky
+python -m flakescope run --runs 10 --minimum-runs 5 --fail-on-flaky
 ```
 
 Incomplete analyses fail closed with exit code `3` by default. `--allow-partial` is an explicit opt-in when a workflow intentionally accepts remaining complete observations after one or more failed runs/reports.
@@ -505,10 +505,10 @@ Incomplete analyses fail closed with exit code `3` by default. `--allow-partial`
 Create a starter configuration:
 
 ```bash
-python -m runvariance init
+python -m flakescope init
 ```
 
-Edit `.runvariance.toml`:
+Edit `.flakescope.toml`:
 
 ```toml
 [project]
@@ -526,11 +526,11 @@ minimum_runs = 5
 
 [report]
 formats = ["terminal", "html", "json"]
-output_dir = "runvariance-reports"
+output_dir = "flakescope-reports"
 
 [storage]
 enabled = true
-database = ".runvariance/history.db"
+database = ".flakescope/history.db"
 
 [pytest]
 # Standard pytest discovery is used when this is an empty list.
@@ -558,7 +558,7 @@ The recommended integration is the official FlakeScope action (`.github/actions/
     source-revision: ${{ github.sha }}
     # Opt in to a blocking quality gate only after establishing a baseline:
     # fail-on-flaky: true
-    report-dir: runvariance-reports
+    report-dir: flakescope-reports
 # The composite action uploads the report directory as `flakescope-reports`.
 ```
 
@@ -568,7 +568,7 @@ Before the first tagged release, use the action locally from the same repository
 - uses: ./.github/actions/flakescope-action
 ```
 
-For other languages, generate JUnit XML in the test job, then use `mode: import` with `junit-path`; set `group-by-parent: true` only when each immediate parent directory represents one complete suite run. The action uploads its report artifact automatically. Alternatively, run `python -m runvariance import` manually. See [GitHub Actions integration](docs/github-actions.md).
+For other languages, generate JUnit XML in the test job, then use `mode: import` with `junit-path`; set `group-by-parent: true` only when each immediate parent directory represents one complete suite run. The action uploads its report artifact automatically. Alternatively, run `python -m flakescope import` manually. See [GitHub Actions integration](docs/github-actions.md).
 
 The repository also includes a CI matrix for Windows, macOS, and Ubuntu, along with supported Python versions. The actual matrix results are visible in the [Actions tab](https://github.com/danimm09/flakescope/actions) after the project is published and workflows run. The matrix is configured for Windows, macOS, and Ubuntu across CPython 3.11–3.15; this local development session has only executed on Linux, so do not treat the other hosted-runner results as verified until the workflows finish.
 

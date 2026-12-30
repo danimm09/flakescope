@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from runvariance.adapters.junit_xml import parse_junit_file
+from flakescope.adapters.junit_xml import parse_junit_file
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures" / "junit"
 

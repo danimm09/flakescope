@@ -27,16 +27,16 @@ uv sync --locked --extra dev
 uv run python -m compileall -q src tests benchmark
 
 # Run the same isolated groups used by CI. Keep integration groups separate:
-uv run python -m pytest --cov=runvariance --cov-report= -q tests/unit
-uv run python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/e2e
-uv run python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_execution.py
-uv run python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_junit_ingest.py
-uv run python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_reports.py
-uv run python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_storage.py
+uv run python -m pytest --cov=flakescope --cov-report= -q tests/unit
+uv run python -m pytest --cov=flakescope --cov-append --cov-report= -q tests/e2e
+uv run python -m pytest --cov=flakescope --cov-append --cov-report= -q tests/integration/test_execution.py
+uv run python -m pytest --cov=flakescope --cov-append --cov-report= -q tests/integration/test_junit_ingest.py
+uv run python -m pytest --cov=flakescope --cov-append --cov-report= -q tests/integration/test_reports.py
+uv run python -m pytest --cov=flakescope --cov-append --cov-report= -q tests/integration/test_storage.py
 uv run python -m coverage report --fail-under=75
 
 uv run ruff check .
-uv run mypy src/runvariance
+uv run mypy src/flakescope
 uv build --sdist --wheel
 uv run python benchmark/run_benchmark.py
 ```
@@ -45,7 +45,7 @@ Then install the built wheel in a separate clean environment and check both CLI 
 
 ```bash
 flakescope version
-runvariance version
+flakescope version
 flakescope --help
 ```
 
@@ -63,9 +63,9 @@ Before announcing a release, also:
 
 Development and release dependencies are pinned in the committed `uv.lock`; CI and the tagged workflow enforce `uv sync --locked --extra dev`.
 
-The product is **FlakeScope**. The Python distribution/import namespace remains `runvariance` for compatibility, so the package installation name is currently `runvariance`. The preferred CLI is `flakescope`; `runvariance` and `python -m runvariance` remain compatibility entry points.
+The only product and package name is **FlakeScope**. The distribution, import namespace, module entry point and CLI are all `flakescope`. Do not publish or document a second package name or compatibility alias.
 
-Verify the `runvariance` distribution name and metadata directly on PyPI immediately before the first upload. Do not assume the package name is available or that an upload has already occurred.
+Verify that the `flakescope` distribution name is available and that its metadata are correct on PyPI immediately before the first upload. Do not assume the name is available or that an upload has already occurred.
 
 ## Build locally
 
@@ -87,14 +87,14 @@ The tag must match the version in `pyproject.toml`. For this candidate, that wou
 Once the release is visible on PyPI:
 
 ```bash
-python -m pip install runvariance
+python -m pip install flakescope
 flakescope --help
 # Compatibility:
-runvariance --help
-python -m runvariance --help
+flakescope --help
+python -m flakescope --help
 ```
 
-For isolated CLI installs, use `pipx install runvariance` or `uv tool install runvariance`.
+For isolated CLI installs, use `pipx install flakescope` or `uv tool install flakescope`.
 
 ## Current branch and candidate boundary
 

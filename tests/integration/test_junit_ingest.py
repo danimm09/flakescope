@@ -2,8 +2,8 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from runvariance.cli import app
-from runvariance.storage.database import Database
+from flakescope.cli import app
+from flakescope.storage.database import Database
 
 
 def _write_report(path: Path, result: str) -> None:
@@ -31,9 +31,9 @@ def test_ingest_junit_cli_persists_flaky_history_and_reports(tmp_path: Path, mon
     assert result.exit_code == 0, result.output
     assert "FLAKY" in result.output
     assert "Session saved" in result.output
-    assert list((tmp_path / "runvariance-reports").glob("*.html"))
-    assert list((tmp_path / "runvariance-reports").glob("*.json"))
-    with Database(tmp_path / ".runvariance/history.db") as database:
+    assert list((tmp_path / "flakescope-reports").glob("*.html"))
+    assert list((tmp_path / "flakescope-reports").glob("*.json"))
+    with Database(tmp_path / ".flakescope/history.db") as database:
         sessions = database.list_sessions()
         rows = database.get_results(sessions[0]["session_id"])
         stored_session = database.get_session(sessions[0]["session_id"])
@@ -59,8 +59,8 @@ def test_ingest_junit_can_fail_pipeline_on_flaky_results(tmp_path: Path, monkeyp
 
 
 def test_group_by_parent_combines_sharded_reports_into_full_suite_runs(tmp_path: Path) -> None:
-    from runvariance.application.junit_ingest import ingest_junit_reports
-    from runvariance.adapters.junit_xml import resolve_junit_paths
+    from flakescope.application.junit_ingest import ingest_junit_reports
+    from flakescope.adapters.junit_xml import resolve_junit_paths
 
     run_one = tmp_path / "run-001"
     run_two = tmp_path / "run-002"
@@ -88,8 +88,8 @@ def test_group_by_parent_combines_sharded_reports_into_full_suite_runs(tmp_path:
 
 
 def test_grouped_run_with_invalid_shard_is_discarded_as_incomplete(tmp_path: Path) -> None:
-    from runvariance.application.junit_ingest import ingest_junit_reports
-    from runvariance.adapters.junit_xml import resolve_junit_paths
+    from flakescope.application.junit_ingest import ingest_junit_reports
+    from flakescope.adapters.junit_xml import resolve_junit_paths
 
     run_one = tmp_path / "run-001"
     run_two = tmp_path / "run-002"

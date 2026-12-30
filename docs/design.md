@@ -1,6 +1,6 @@
 # Product design principles
 
-RunVariance is designed as a local-first test reliability workbench rather than a hosted test management service.
+FlakeScope is designed as a local-first test reliability workbench rather than a hosted test management service.
 
 ## User experience
 
@@ -12,7 +12,7 @@ RunVariance is designed as a local-first test reliability workbench rather than 
 ## Visual system
 
 - Dark navy surfaces for long technical sessions.
-- Teal for RunVariance identity and neutral navigation.
+- Teal for FlakeScope identity and neutral navigation.
 - Green, amber, red, and blue are reserved for test states and evidence categories.
 - Dense data is progressively disclosed: summaries first, attempt traces inside expandable details.
 - No external fonts, analytics, remote images, chart CDNs, or JavaScript framework are required by the HTML report.

@@ -1,6 +1,6 @@
 # Architecture
 
-RunVariance is a local, layered test-observation and analysis tool. It separates collection from interpretation so that the analysis engine does not depend on a particular test framework.
+FlakeScope is a local, layered test-observation and analysis tool. It separates collection from interpretation so that the analysis engine does not depend on a particular test framework.
 
 ```text
                   ┌──────────────────────────┐
@@ -50,7 +50,7 @@ The analysis engine must not invoke a test runner or read SQLite directly. Frame
 
 ## Execution model
 
-The pytest runner launches one child process per repetition. The RunVariance pytest plugin emits JSON Lines events for setup, call, and teardown. The adapter groups those events by pytest node ID and produces one attempt per test per repetition.
+The pytest runner launches one child process per repetition. The FlakeScope pytest plugin emits JSON Lines events for setup, call, and teardown. The adapter groups those events by pytest node ID and produces one attempt per test per repetition.
 
 Random order is applied through pytest's collection hook and a per-run seed. The seed is stored so developers can replay the same ordering with the same collected test set.
 

@@ -1,6 +1,6 @@
 # Detection and statistics model
 
-RunVariance reports evidence observed in a finite set of executions. It does not predict whether a test will fail in the future and does not infer a certain root cause.
+FlakeScope reports evidence observed in a finite set of executions. It does not predict whether a test will fail in the future and does not infer a certain root cause.
 
 ## Outcome classification
 
@@ -28,7 +28,7 @@ Transitions count changes between consecutive valid PASS/FAIL observations order
 
 ## Runtime distribution
 
-For observed attempt durations, RunVariance calculates:
+For observed attempt durations, FlakeScope calculates:
 
 - mean and median;
 - nearest-rank p95;

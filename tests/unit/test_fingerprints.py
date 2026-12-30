@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-from runvariance.analysis.fingerprints import (
+from flakescope.analysis.fingerprints import (
     FailureFingerprint,
     extract_fingerprints,
     normalize_error_text,
 )
-from runvariance.core.enums import AttemptStatus
-from runvariance.core.models import ExecutionAttempt, PhaseResult, TestStatus, TestAnalysis
+from flakescope.core.enums import AttemptStatus
+from flakescope.core.models import ExecutionAttempt, PhaseResult, TestStatus, TestAnalysis
 
 
 def _attempt(nodeid: str, run_index: int, status, duration=0.1, error_type=None, error_message=None, stacktrace=None, phase="call") -> ExecutionAttempt:

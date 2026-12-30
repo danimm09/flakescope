@@ -1,6 +1,6 @@
 # Engineering overview
 
-RunVariance is a local-first, open-source tool for analyzing test outcome
+FlakeScope is a local-first, open-source tool for analyzing test outcome
 reliability and runtime variance across repeated test-suite executions. This
 document explains the engineering behind the product: the problem it solves,
 its architecture, key technical decisions, how it is validated, its security
@@ -25,7 +25,7 @@ Unreliable test suites hurt engineering teams in concrete ways:
   exist, but they either require uploading results to a third-party platform
   or only address a narrow slice of the problem.
 
-RunVariance takes a different position: **local-first, open source, and
+FlakeScope takes a different position: **local-first, open source, and
 interoperable**. Analysis happens on the developer's machine or in their own CI.
 No account, cloud service, or telemetry is required. pytest is supported
 natively; any other runner that exports JUnit XML can be analyzed through the
@@ -33,7 +33,7 @@ generic importer.
 
 ## Architecture
 
-RunVariance is organized into separated layers, each with a clear contract:
+FlakeScope is organized into separated layers, each with a clear contract:
 
 | Layer | Responsibility |
 |-------|----------------|
@@ -82,7 +82,7 @@ a software regression.
 ### Safe subprocess handling
 
 All user-facing subprocess execution runs through
-`runvariance.execution.process.run_process_with_timeout`, which starts each
+`flakescope.execution.process.run_process_with_timeout`, which starts each
 child in its own process group (POSIX) / process tree (Windows) and terminates
 the whole tree on timeout, preventing orphaned processes.
 
@@ -126,7 +126,7 @@ artifacts for inspection.
 
 ## Security
 
-RunVariance executes test code and parses user-supplied JUnit XML. Both inputs
+FlakeScope executes test code and parses user-supplied JUnit XML. Both inputs
 can be sensitive:
 
 - Test execution is **not sandboxed**. Tests run with the current user's
@@ -143,7 +143,7 @@ See `SECURITY.md` and `docs/security.md` for the full policy.
 For adoption and for companies evaluating the project, the following signals
 matter more than feature counts:
 
-- **Real users:** teams installing and running RunVariance in their own CI
+- **Real users:** teams installing and running FlakeScope in their own CI
   without maintainer assistance
 - **External contributions:** bug reports, JUnit compatibility samples, tests,
   and documentation from outside the original author
@@ -152,7 +152,7 @@ matter more than feature counts:
 - **Benchmark reproducibility:** anyone can re-run `benchmark/run_benchmark.py`
   and diff against committed results
 
-A company evaluating RunVariance should look for these signals, not just the
+A company evaluating FlakeScope should look for these signals, not just the
 feature list. A tool with real users, justified technical decisions, a
 validated test suite, and external contributions is a safer bet than a
 feature-rich repository with no adoption.
@@ -160,14 +160,14 @@ feature-rich repository with no adoption.
 ## Getting started
 
 ```bash
-python -m pip install runvariance
+python -m pip install flakescope
 # or, for an isolated CLI:
-pipx install runvariance
-uv tool install runvariance
+pipx install flakescope
+uv tool install flakescope
 
 cd path/to/your-project
-python -m runvariance doctor
-python -m runvariance run --runs 10 --minimum-runs 5
+python -m flakescope doctor
+python -m flakescope run --runs 10 --minimum-runs 5
 ```
 
 See the [README](README.md) for full installation and usage instructions,
