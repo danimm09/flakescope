@@ -96,6 +96,6 @@ For isolated CLI installs, use `pipx install flakescope` or `uv tool install fla
 
 ## Current branch and candidate boundary
 
-The public default branch currently declares `0.3.0a10`. The open compatibility PR [#6](https://github.com/danimm09/flakescope/pull/6) is a focused hardening patch: it improves Windows type portability, accepts Node.js `node:test` JUnit reports with direct `testcase` children, and adds a regression test. Its passing CI validates that patch on the PR branch; it does **not** mean a separate, complete `0.3.0a12` source archive has been synchronized into GitHub.
+The public default branch currently declares `0.3.0a10`. The hardening work formerly tracked in [PR #6](https://github.com/danimm09/flakescope/pull/6) has already been merged into `main`. The FlakeScope-only package and namespace rename is also committed to the default branch.
 
-Do not create a `v0.3.0a12` tag from this PR branch unless the complete candidate tree is first synchronized and the exact tagged commit passes the release checks. The release workflow now also verifies that the installed module version matches the package metadata, runs lint/type checking, and executes the synthetic regression benchmark.
+The package has **not** yet been published to PyPI. Do not create a release tag until the exact candidate commit passes the complete release workflow, including the supported Python/OS matrix, lint, type checking, dependency audit, package build and synthetic regression benchmark.

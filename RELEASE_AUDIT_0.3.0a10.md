@@ -1,11 +1,11 @@
 # FlakeScope 0.3.0a10 — release-candidate audit
 
 Date: 2026-12-26  
-Status: alpha source candidate; not published to GitHub or PyPI.
+Status: historical alpha source audit; no tagged release was published to GitHub or PyPI at the time of this audit.
 
 ## Scope
 
-This update is based on the FlakeScope source archive supplied for this conversation. It preserves the existing architecture while standardizing the entire product on **FlakeScope** (`flakescope`) for its Python distribution, import namespace, module entry point and CLI. No remote repository was modified.
+This is a historical audit of an earlier FlakeScope source archive. At the time it was prepared, no remote repository was modified. Subsequent changes are recorded in the repository's Git history; consult the current `main` branch for the authoritative package structure, import namespace and CLI.
 
 ## Main changes
 
