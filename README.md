@@ -9,7 +9,7 @@
 
 ## Test Reliability & Runtime Intelligence
 
-> **Brand, package name & CLI.** The product is **FlakeScope**. The Python distribution and import namespace remain **`runvariance`** for compatibility; the preferred CLI command is **`flakescope`**, while `runvariance` and `python -m runvariance` remain supported aliases. Install the distribution with `python -m pip install runvariance`, then start with `flakescope doctor`.
+> **Brand, package name & CLI.** The product is **FlakeScope**. The Python distribution and import namespace remain **`runvariance`** for compatibility; the preferred CLI command is **`flakescope`**, while `runvariance` and `python -m runvariance` remain supported aliases. After the first PyPI publication, install with `python -m pip install runvariance`; until then, use the GitHub alpha installation instructions in [Quick start](#quick-start).
 
 **FlakeScope** is a local-first, open-source tool for analyzing test outcome reliability and runtime variability across repeated test-suite executions. It helps developers and QA/engineering teams identify inconsistent results, missing tests, unstable durations, and failure patterns using evidence they can inspect.
 
