@@ -235,9 +235,8 @@ git clone https://github.com/danimm09/flakescope.git
 cd FlakeScope
 python -m venv .venv
 # Activate .venv, or call its Python executable directly.
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-python -m pytest
+uv sync --locked --extra dev
+uv run python -m pytest
 ```
 
 ---
