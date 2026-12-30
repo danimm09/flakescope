@@ -62,7 +62,7 @@ FlakeScope helps answer:
 | Ecosystem | How FlakeScope analyzes it |
 |---|---|
 | Python + pytest | Native execution with phase-level timing |
-| JavaScript / TypeScript (Jest, Playwright, etc.) | `repeat` command + JUnit XML import |
+| JavaScript / TypeScript (Jest, Playwright, Node `node:test` via a JUnit exporter, etc.) | `repeat` command + JUnit XML import |
 | Java / Kotlin (Maven Surefire, Gradle) | `repeat` command + JUnit XML import |
 | Go (gotestsum) | `repeat` command + JUnit XML import |
 | Rust (cargo-nextest) | `repeat` command + JUnit XML import |
