@@ -34,9 +34,9 @@ def _normalise_executable(value: str | Path) -> str | None:
         return None
     path = Path(raw).expanduser()
     if path.is_file():
-        return str(path.resolve())
+        return str(path.absolute())
     located = shutil.which(raw)
-    return str(Path(located).resolve()) if located else None
+    return str(Path(located).absolute()) if located else None
 
 
 def _has_pytest(executable: str, project_root: Path) -> bool:
@@ -87,9 +87,9 @@ def resolve_pytest_interpreter(
         return normalized
 
     candidates.extend(
-        str(path.resolve()) for path in _candidate_paths(project_root) if path.is_file()
+        str(path.absolute()) for path in _candidate_paths(project_root) if path.is_file()
     )
-    candidates.append(str(Path(sys.executable).resolve()))
+    candidates.append(str(Path(sys.executable).absolute()))
 
     seen: set[str] = set()
     for candidate in candidates:

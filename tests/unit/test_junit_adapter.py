@@ -178,3 +178,29 @@ def test_junit_import_caps_number_of_resolved_reports(tmp_path: Path, monkeypatc
     monkeypatch.setattr(junit_xml, "MAX_JUNIT_REPORTS", 2)
     with pytest.raises(JUnitImportError, match="more than 2 reports"):
         resolve_junit_paths([str(reports)])
+
+
+def test_node_test_junit_report_with_direct_testcases_under_testsuites(tmp_path: Path) -> None:
+    """Node.js node:test emits testcase elements directly under testsuites."""
+    report = tmp_path / "node-test.xml"
+    report.write_text(
+        """<testsuites>
+          <testcase name="north" time="0.002202" classname="test" file="checks.test.mjs"/>
+          <testcase name="south" time="0.000315" classname="test" file="checks.test.mjs"/>
+          <testcase name="east" time="0.000158" classname="test" file="checks.test.mjs"/>
+          <testcase name="west" time="0.000107" classname="test" file="checks.test.mjs"/>
+        </testsuites>""",
+        encoding="utf-8",
+    )
+
+    attempts = parse_junit_file(report, run_index=2)
+
+    assert [attempt.nodeid for attempt in attempts] == [
+        "test::north", "test::south", "test::east", "test::west"
+    ]
+    assert [attempt.status for attempt in attempts] == [
+        AttemptStatus.PASSED, AttemptStatus.PASSED, AttemptStatus.PASSED, AttemptStatus.PASSED
+    ]
+    assert [attempt.duration_seconds for attempt in attempts] == [
+        0.002202, 0.000315, 0.000158, 0.000107
+    ]

@@ -85,6 +85,29 @@ The importer handles common `<testsuite>` and `<testsuites>` roots, nested suite
 
 A report larger than 100 MiB is rejected. DTD/entity declarations are rejected. Only paths explicitly supplied by the user are read.
 
+## Node.js built-in `node:test`
+
+FlakeScope can import JUnit XML exported from projects that use Node.js' built-in `node:test` runner. One observed dialect places `<testcase>` elements directly under the root `<testsuites>`, without an intermediate `<testsuite>`. The importer accepts that shape as well as nested suites and retains each testcase identity and its `time` duration.
+
+For example, a compatible report may look like this:
+
+```xml
+<testsuites>
+  <testcase name="north" time="0.002202" classname="test" file="checks.test.mjs"/>
+  <testcase name="south" time="0.000315" classname="test" file="checks.test.mjs"/>
+  <testcase name="east" time="0.000158" classname="test" file="checks.test.mjs"/>
+  <testcase name="west" time="0.000107" classname="test" file="checks.test.mjs"/>
+</testsuites>
+```
+
+The example shows the XML shape accepted by FlakeScope; it does not prescribe a particular Node.js reporter. Configure a JUnit exporter or converter that emits a compatible report, save one complete report per run, then import the collected files:
+
+```bash
+python -m runvariance import "artifacts/node-test/run-*.xml" --minimum-runs 5
+```
+
+A regression test covers direct `testcase` children, stable identities and duration preservation. Other vendor-specific XML extensions may still require a compatibility fixture before they can be considered supported.
+
 ## Source revision and comparison
 
 Use `--source-revision` (or `GITHUB_SHA` in GitHub Actions) so the imported session records the revision that produced the reports. Do not mix reports from different commits in one import. Compare sessions from the same commit when investigating flaky behavior; comparing different commits is useful for regression analysis but does not isolate randomness.

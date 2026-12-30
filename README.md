@@ -1,15 +1,18 @@
 # FlakeScope
 
+[![Stars](https://img.shields.io/github/stars/danimm09/flakescope?style=social)](https://github.com/danimm09/flakescope/stargazers)
+[![Forks](https://img.shields.io/github/forks/danimm09/flakescope?style=social)](https://github.com/danimm09/flakescope/network/members)
+
 [![CI Status](https://img.shields.io/github/actions/workflow/status/danimm09/flakescope/ci.yml?label=CI)](https://github.com/danimm09/flakescope/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/runvariance?label=PyPI)](https://pypi.org/project/runvariance/)
+[![Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](CHANGELOG.md)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/danimm09/flakescope/codeql.yml?label=CodeQL)](https://github.com/danimm09/flakescope/actions/workflows/codeql.yml)
 [![Public demo](https://img.shields.io/badge/demo-GitHub%20Pages-teal?logo=github)](https://danimm09.github.io/flakescope/)
 
-# Test Reliability & Runtime Intelligence
+## Test Reliability & Runtime Intelligence
 
-> **Brand, package name & CLI.** The product is **FlakeScope**. The Python distribution and import namespace remain **`runvariance`** for compatibility; the preferred CLI command is **`flakescope`**, while `runvariance` and `python -m runvariance` remain supported aliases. Install the distribution with `python -m pip install runvariance`, then start with `flakescope doctor`.
+> **Brand, package name & CLI.** The product is **FlakeScope**. The Python distribution and import namespace remain **`runvariance`** for compatibility; the preferred CLI command is **`flakescope`**, while `runvariance` and `python -m runvariance` remain supported aliases. After the first PyPI publication, install with `python -m pip install runvariance`; until then, use the GitHub alpha installation instructions in [Quick start](#quick-start).
 
 **FlakeScope** is a local-first, open-source tool for analyzing test outcome reliability and runtime variability across repeated test-suite executions. It helps developers and QA/engineering teams identify inconsistent results, missing tests, unstable durations, and failure patterns using evidence they can inspect.
 
@@ -62,7 +65,7 @@ FlakeScope helps answer:
 | Ecosystem | How FlakeScope analyzes it |
 |---|---|
 | Python + pytest | Native execution with phase-level timing |
-| JavaScript / TypeScript (Jest, Playwright, etc.) | `repeat` command + JUnit XML import |
+| JavaScript / TypeScript (Jest, Playwright, Node `node:test` via a JUnit exporter, etc.) | `repeat` command + JUnit XML import |
 | Java / Kotlin (Maven Surefire, Gradle) | `repeat` command + JUnit XML import |
 | Go (gotestsum) | `repeat` command + JUnit XML import |
 | Rust (cargo-nextest) | `repeat` command + JUnit XML import |
@@ -232,9 +235,8 @@ git clone https://github.com/danimm09/flakescope.git
 cd FlakeScope
 python -m venv .venv
 # Activate .venv, or call its Python executable directly.
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-python -m pytest
+uv sync --locked --extra dev
+uv run python -m pytest
 ```
 
 ---

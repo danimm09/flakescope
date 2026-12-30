@@ -23,23 +23,22 @@ Suggested topics: `python`, `pytest`, `flaky-tests`, `test-reliability`, `junit-
 Run in a clean Python 3.11+ environment:
 
 ```bash
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-python -m compileall -q src tests benchmark
+uv sync --locked --extra dev
+uv run python -m compileall -q src tests benchmark
 
 # Run the same isolated groups used by CI. Keep integration groups separate:
-python -m pytest --cov=runvariance --cov-report= -q tests/unit
-python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/e2e
-python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_execution.py
-python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_junit_ingest.py
-python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_reports.py
-python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_storage.py
-python -m coverage report --fail-under=75
+uv run python -m pytest --cov=runvariance --cov-report= -q tests/unit
+uv run python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/e2e
+uv run python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_execution.py
+uv run python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_junit_ingest.py
+uv run python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_reports.py
+uv run python -m pytest --cov=runvariance --cov-append --cov-report= -q tests/integration/test_storage.py
+uv run python -m coverage report --fail-under=75
 
-ruff check .
-mypy src/runvariance
-python -m build --sdist --wheel
-python benchmark/run_benchmark.py
+uv run ruff check .
+uv run mypy src/runvariance
+uv build --sdist --wheel
+uv run python benchmark/run_benchmark.py
 ```
 
 Then install the built wheel in a separate clean environment and check both CLI entry points:
@@ -55,12 +54,14 @@ Before announcing a release, also:
 - Confirm the GitHub Actions matrix passes on Ubuntu, Windows, and macOS for every supported Python version.
 - Inspect CodeQL and dependency-review results; do not treat a green unit suite as a security certification.
 - Validate JUnit fixtures and add sanitized exports from additional real runners when compatibility is claimed.
-- Run `python benchmark/run_benchmark.py`; publish the output only with its corpus revision, machine/runtime metadata, and exact invocation.
+- Run `uv run python benchmark/run_benchmark.py`; publish the output only with its corpus revision, machine/runtime metadata, and exact invocation.
 - Test the official GitHub Action in a separate consumer repository, not only inside this repository.
 - Review the security policy, changelog, report schema, license, and release notes.
 - Enable private vulnerability reporting in the repository's Security settings.
 
 ## Package and CLI names
+
+Development and release dependencies are pinned in the committed `uv.lock`; CI and the tagged workflow enforce `uv sync --locked --extra dev`.
 
 The product is **FlakeScope**. The Python distribution/import namespace remains `runvariance` for compatibility, so the package installation name is currently `runvariance`. The preferred CLI is `flakescope`; `runvariance` and `python -m runvariance` remain compatibility entry points.
 
@@ -70,7 +71,7 @@ Verify the `runvariance` distribution name and metadata directly on PyPI immedia
 
 ```bash
 python -m pip install --upgrade build
-python -m build --sdist --wheel
+uv build --sdist --wheel
 ```
 
 Artifacts are written to `dist/`.
@@ -94,3 +95,9 @@ python -m runvariance --help
 ```
 
 For isolated CLI installs, use `pipx install runvariance` or `uv tool install runvariance`.
+
+## Current branch and candidate boundary
+
+The public default branch currently declares `0.3.0a10`. The open compatibility PR [#6](https://github.com/danimm09/flakescope/pull/6) is a focused hardening patch: it improves Windows type portability, accepts Node.js `node:test` JUnit reports with direct `testcase` children, and adds a regression test. Its passing CI validates that patch on the PR branch; it does **not** mean a separate, complete `0.3.0a12` source archive has been synchronized into GitHub.
+
+Do not create a `v0.3.0a12` tag from this PR branch unless the complete candidate tree is first synchronized and the exact tagged commit passes the release checks. The release workflow now also verifies that the installed module version matches the package metadata, runs lint/type checking, and executes the synthetic regression benchmark.

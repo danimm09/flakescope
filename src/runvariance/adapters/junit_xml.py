@@ -12,6 +12,7 @@ import glob
 import math
 import re
 import xml.etree.ElementTree as ET
+from collections.abc import Iterable
 from pathlib import Path
 
 from runvariance.core.enums import AttemptStatus
@@ -242,6 +243,7 @@ def resolve_junit_paths(values: list[str]) -> list[Path]:
     resolved: dict[str, Path] = {}
     for value in values:
         candidate = Path(value).expanduser()
+        matches: Iterable[Path]
         if candidate.is_dir():
             matches = candidate.rglob("*.xml")
         elif candidate.is_file():
