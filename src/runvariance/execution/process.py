@@ -90,7 +90,7 @@ class _WindowsJob:
 
     def assign(self, process_handle: int) -> None:
         if not self._kernel32.AssignProcessToJobObject(self.handle, process_handle):
-            raise OSError(self._ctypes.get_last_error(), "AssignProcessToJobObject failed")
+            raise OSError(self._get_last_error(), "AssignProcessToJobObject failed")
 
     def terminate(self) -> None:
         if self.handle:
