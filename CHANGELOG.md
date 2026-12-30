@@ -1,4 +1,17 @@
 # Changelog
+# Changelog
+
+## [Unreleased]
+
+### Fixed
+- Accept Node.js `node:test` JUnit reports where testcase elements are direct children of the root `testsuites` element, preserving identities and durations.
+- Resolve Windows-only process cleanup APIs dynamically so static type checking remains portable on Linux/macOS.
+- Enforce equality between `pyproject.toml` package metadata and `runvariance.__version__` in CI and the PyPI release workflow.
+
+### Changed
+- Remove the premature PyPI-version badge while the package is still an unpublished alpha and keep the README heading hierarchy valid.
+- Gate PyPI publishing on Ruff, mypy, and the synthetic regression benchmark.
+- Clarify that PR #6 is a focused compatibility patch and not a complete 0.3.0a12 source snapshot.
 
 ## [0.3.0-alpha.10] - 2026-12-26
 
