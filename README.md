@@ -1,13 +1,13 @@
 # FlakeScope
 
 [![CI Status](https://img.shields.io/github/actions/workflow/status/danimm09/flakescope/ci.yml?label=CI)](https://github.com/danimm09/flakescope/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/runvariance?label=PyPI)](https://pypi.org/project/runvariance/)
+[![Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](CHANGELOG.md)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/danimm09/flakescope/codeql.yml?label=CodeQL)](https://github.com/danimm09/flakescope/actions/workflows/codeql.yml)
 [![Public demo](https://img.shields.io/badge/demo-GitHub%20Pages-teal?logo=github)](https://danimm09.github.io/flakescope/)
 
-# Test Reliability & Runtime Intelligence
+## Test Reliability & Runtime Intelligence
 
 > **Brand, package name & CLI.** The product is **FlakeScope**. The Python distribution and import namespace remain **`runvariance`** for compatibility; the preferred CLI command is **`flakescope`**, while `runvariance` and `python -m runvariance` remain supported aliases. Install the distribution with `python -m pip install runvariance`, then start with `flakescope doctor`.
 
