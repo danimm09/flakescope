@@ -42,3 +42,24 @@ def test_uses_runvariance_python_override_before_project_venv(tmp_path: Path, mo
     )
 
     assert resolve_pytest_interpreter(tmp_path) == str(override.resolve())
+
+
+def test_preserves_project_virtualenv_symlink_instead_of_resolving_base_python(tmp_path: Path, monkeypatch) -> None:
+    project = tmp_path / "demo-project"
+    environment = project / ".venv" / "bin"
+    environment.mkdir(parents=True)
+    base_python = tmp_path / "base-python"
+    base_python.write_text("placeholder", encoding="utf-8")
+    interpreter = environment / "python"
+    try:
+        interpreter.symlink_to(base_python)
+    except OSError:
+        pytest.skip("This platform does not allow creating interpreter symlinks.")
+
+    expected = str(interpreter.absolute())
+    monkeypatch.setattr(
+        "runvariance.execution.interpreter._has_pytest",
+        lambda executable, root: executable == expected,
+    )
+
+    assert resolve_pytest_interpreter(project) == expected
