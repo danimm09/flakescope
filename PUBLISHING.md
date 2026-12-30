@@ -94,3 +94,9 @@ python -m runvariance --help
 ```
 
 For isolated CLI installs, use `pipx install runvariance` or `uv tool install runvariance`.
+
+## Current branch and candidate boundary
+
+The public default branch currently declares `0.3.0a10`. The open compatibility PR [#6](https://github.com/danimm09/flakescope/pull/6) is a focused hardening patch: it improves Windows type portability, accepts Node.js `node:test` JUnit reports with direct `testcase` children, and adds a regression test. Its passing CI validates that patch on the PR branch; it does **not** mean a separate, complete `0.3.0a12` source archive has been synchronized into GitHub.
+
+Do not create a `v0.3.0a12` tag from this PR branch unless the complete candidate tree is first synchronized and the exact tagged commit passes the release checks. The release workflow now also verifies that the installed module version matches the package metadata, runs lint/type checking, and executes the synthetic regression benchmark.
