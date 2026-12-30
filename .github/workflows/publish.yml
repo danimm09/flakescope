@@ -49,6 +49,8 @@ jobs:
         run: |
           ruff check .
           mypy src/runvariance
+      - name: Audit Python dependencies
+        run: pip-audit
       - name: Run synthetic regression benchmark
         run: python benchmark/run_benchmark.py
       - name: Run unit tests
